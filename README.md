@@ -12,6 +12,8 @@ Open the website link on a computer, tablet or phone. A grown-up agrees to the t
 - **Choose shows, a daily limit, bedtime and ages:** Grown-ups → Define desired shows, limits and bedtime.
 - **Add a show:** on the same page, choose Add a show and paste a YouTube link or playlist. Use Copy to share to send your show to another family. The full guide is in `add-a-show.html`.
 - **Subtitles:** the Subtitles button turns YouTube's English subtitles on or off. Many are automatic, so small mistakes happen, and some videos have none.
+- **New here?** Read `how-to.html`: buttons, limits, what the TV remembers, Home Screen and help.
+- **See the TV time:** the display shows today's total, and the grown-ups page has a chart of the last week or month.
 - **Need ideas?** See the show list in `shows.html`.
 
 Settings stay on each device, so sharing the link shares nothing about your family.
@@ -31,6 +33,8 @@ To change the shows for everyone who uses your link, open `shows.js`, press the 
 | --- | --- |
 | `shows.js` | The channels and stories. The one to edit |
 | `shows.html` | The suggested show list for families |
+| `how-to.html` | Guide for parents: how to use the TV |
+| `manifest.webmanifest`, `icon-*.png` | Name and icon for the Home Screen |
 | `add-a-show.html` | Guide for parents: how to add their own shows |
 | `index.html` | The page and its look |
 | `app.js` | How the TV works |

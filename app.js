@@ -291,6 +291,17 @@
     $("pie").style.setProperty("--a", Math.min(360, l / 10) + "deg");
     $("l1").textContent = S.m === "asleep" ? "Shh... the TV is asleep" : on ? mmss(Math.ceil(l)) + " left" : S.m === "ask" ? stop ? "Time for a rest" : "Choose how long" : REM && !linked ? "Remote" : S.bud > 0 ? "Time saved" : S.m === "off" ? allow() < 300 ? toBed() < 300 ? "It is bedtime" : "All done for today" : dayLeft() < 1e9 ? Math.floor(dayLeft() / 60) + " min left today" : "Good to see you" : "";
     $("l2").textContent = now() < msgT ? msg : S.m === "asleep" ? "Time to play, draw or go outside" : on ? (S.paused ? "Paused: " : sleepy ? "Nearly bedtime: " : "Playing: ") + first(ep()[0]) : "Ch " + S.ch + ": " + C[S.ch].n;
+    {
+      const u = "TV today: " + useT(), n = $("day");
+      n.hidden = REM && !linked;
+      if ($("dayt").textContent !== u) {
+        $("dayt").textContent = u;
+        n.setAttribute("aria-label", "Total TV time today: " + useT());
+      }
+      $("dayb").hidden = !cap();
+      $("dayb").className = "ub" + (share() >= 80 ? " near" : "");
+      $("dayb").firstChild.style.width = share() + "%";
+    }
     $("pow").disabled = S.m === "asleep" || REM && !linked;
     $("gate").disabled = $("vu").disabled = $("vd").disabled = REM && !linked;
     $("pause").disabled = !on || !!view;
@@ -421,6 +432,14 @@
     clearInterval(lp);
     act("own", o);
     draw2();
+  }, usage2 = function() {
+    const D = hdays(), k = D.filter((x) => !x.no), tot = k.reduce((a, x) => a + x.s, 0), top = k.reduce((a, x) => x.s > a.s ? x : a, k[0]), on = k.filter((x) => x.s > 0).length, L2 = S.lim * 60, mx = Math.max(1800, L2 * 1.12, top.s * 1.12), sel = D.find((x) => x.i === hs) || D[hr - 1];
+    return `<section class="usage"><h3>Total TV time today</h3><p class="big2">${dur(S.used)}${cap() ? ` <small>of ${dur(cap())}${S.xtra ? " (with extra time)" : ""}</small>` : ""}</p>${cap() ? `<div class="ub${share() >= 80 ? " near" : ""}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(share())}" aria-label="Total TV time today"><s style="width:${share().toFixed(1)}%"></s></div><p>${dayLeft() > 0 ? dur(dayLeft()) + " left today." : "Today's time is used up."}</p>` : "<p>Choose \u201CMost TV in one day\u201D below, and a bar here fills up as the time is used.</p>"}
+<h3>TV time each day</h3>${!tot ? "<p>The history starts today and grows day by day.</p>" : `<div class="seg" role="group" aria-label="Period">${[[7, "Last week"], [30, "Last month"]].map((a) => `<button class="k" data-p="hr" data-k="${a[0]}" aria-pressed="${hr === a[0]}">${a[1]}</button>`).join("")}</div>
+${hl ? `<table class="ht"><tbody>${D.slice().reverse().map((x) => `<tr><th scope="row">${x.l}</th><td>${x.no ? "\u2013" : x.s ? dur(x.s) : "No TV"}</td></tr>`).join("")}</tbody></table>` : `<div class="hr"><p id="hc" aria-live="polite">${hcap(sel)}</p>${L2 ? `<span class="lg">Limit now: ${dur(L2)}</span>` : ""}</div><div class="ch n${hr}"><div class="pl">${L2 ? `<span class="lim" style="bottom:${L2 / mx * 100}%"></span>` : ""}${D.map((x) => `<button class="br" data-p="hb" data-k="${x.i}" aria-pressed="${x.i === sel.i}" aria-label="${hcap(x)}">${hr === 7 && x.s ? `<em>${dur(x.s).replace("\xA0min", "m").replace("\xA0h\xA0", "h ").replace("\xA0h", "h").replace("under 1", "<1")}</em>` : ""}<s style="height:${x.s / mx * 100}%"></s></button>`).join("")}</div><div class="xs" aria-hidden="true">${D.map((x) => `<span>${hr === 7 ? x.i ? x.w : "Today" : x.i % 7 === 0 ? x.i ? x.d : "Today" : ""}</span>`).join("")}</div></div>`}
+<p>${k.length > 1 ? `${on} ${on === 1 ? "day" : "days"} with TV out of ${k.length}. Average: ${dur(tot / k.length)} a day.${top.s ? ` Longest: ${top.i ? top.l : "today"}, ${dur(top.s)}.` : ""}` : "The history starts today and grows day by day."}</p>
+<p><button class="lk" data-p="hl">${hl ? "Show as a chart" : "Show as a list"}</button> <button class="lk" data-p="hx">${sureH ? "Tap again to clear" : "Clear the history"}</button></p>`}
+<p class="fine">Only story time counts, not pauses or ads. It covers this device only, for the last five weeks. A new day starts at 4 in the morning.</p></section>`;
   }, rules2 = function() {
     if (panel && (view !== "parent" || REM && !linked)) panel = false;
     const b = $("panel");
@@ -457,10 +476,10 @@
     const pick = (n, l, a, f) => `<label><span>${l}</span><select data-r="${n}">${a.map((v) => `<option value="${v}"${v === S[n] ? " selected" : ""}>${f(v)}</option>`).join("")}</select></label>`;
     const nh = (k) => L(k).filter((_, i) => can(k, i)).length, gn = K.reduce((s, k) => s + L(k).filter((e) => S.gone[kid(e)]).length, 0);
     const sw = (k, i, on, l) => `<label class="sw"><input type="checkbox" data-k="${k}" data-i="${i}"${on ? " checked" : ""}><span>${l}</span></label>`;
-    const h = `<header><h2>Define desired shows, limits and bedtime</h2><button class="k" id="px" data-p="x">Done</button></header>
-<section><h3>Time</h3><div class="flds">${pick("lim", "Most TV in one day", LIM, (v) => v ? v < 60 ? v + " minutes" : v / 60 + (v === 60 ? " hour" : " hours") : "No limit")}${pick("bt", "Bedtime", [""].concat(BED), (v) => v ? T(v) : "Not set")}${S.bt ? pick("wk", "TV is back at", WAKE, T) : ""}</div>
-${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " checked" : ""}><span>Only calm shows (\u263E) in the last hour before bedtime</span></label><p>At bedtime the TV lets the story finish, for up to 10 minutes, and then falls asleep.</p>` : ""}
-${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim * 60 + S.xtra) / 60)} minutes.</p>` : ""}</section>
+    const h = `<header><h2>Define desired shows, limits and bedtime</h2><button class="k" id="px" data-p="x">Done</button></header>${PUB ? '<p><a target="_blank" rel="noopener" href="how-to.html">How to use the TV: buttons, memory, Home Screen and help</a></p>' : ""}
+${usage2()}
+<section><h3>Limits</h3><div class="flds">${pick("lim", "Most TV in one day", LIM, (v) => v ? v < 60 ? v + " minutes" : v / 60 + (v === 60 ? " hour" : " hours") : "No limit")}${pick("bt", "Bedtime", [""].concat(BED), (v) => v ? T(v) : "Not set")}${S.bt ? pick("wk", "TV is back at", WAKE, T) : ""}</div>
+${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " checked" : ""}><span>Only calm shows (\u263E) in the last hour before bedtime</span></label><p>At bedtime the TV lets the story finish, for up to 10 minutes, and then falls asleep.</p>` : ""}</section>
 <section><h3>Who is watching?</h3><p>Tick the age of each child. The best matches get a green \u2713 in the guide. With several children, those are the shows that suit the most of them.</p><div class="ages">${[2, 3, 4, 5, 6, 7, 8, 9].map((a) => `<label><input type="checkbox" data-g="${a}"${S.ages.includes(a) ? " checked" : ""}><span>${a}${a === 9 ? "+" : ""}</span></label>`).join("")}</div>${S.ages.length ? `<p>${K.filter(best).length} of ${K.length} shows are the best match for ${who(S.ages)}.</p>` : ""}</section>
 <section class="why"><h3>How these shows were chosen</h3>
 <p>We looked for gentle shows that teach something, such as kindness, feelings, nature, reading or early science, and that move more slowly than most new cartoons. Many are older favorites. We left out films, long mixes and a few stories about war, loss or frightening things. The ages and the calm mark (\u263E) are our own estimates, not official ratings, and we have not watched every episode.</p>
@@ -648,7 +667,7 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
         goal,
         msg: now() < msgT ? msg : "",
         run: !!(pl && ready && S.m === "on" && !S.paused && !held && !ad()),
-        S: { m: S.m, ch: S.ch, at: S.at, bud: S.bud, tot: S.tot, fin: S.fin, join: S.join, kind: S.kind, lim: S.lim, bt: S.bt, wk: S.wk, calm: S.calm, day: S.day, used: Math.round(S.used), xtra: S.xtra, pass: S.pass, chk: S.chk, chkn: S.chkn, hide: S.hide, fav: S.fav, ages: S.ages, vol: S.vol, cc: S.cc, paused: S.paused, pin: S.pin ? "set" : "" },
+        S: { m: S.m, ch: S.ch, at: S.at, bud: S.bud, tot: S.tot, fin: S.fin, join: S.join, kind: S.kind, lim: S.lim, bt: S.bt, wk: S.wk, calm: S.calm, day: S.day, used: Math.round(S.used), xtra: S.xtra, pass: S.pass, chk: S.chk, chkn: S.chkn, hide: S.hide, fav: S.fav, ages: S.ages, vol: S.vol, cc: S.cc, hist: S.hist, paused: S.paused, pin: S.pin ? "set" : "" },
         h: pack(S.hid),
         g: pack(S.gone),
         v: pack(S.fvt),
@@ -756,7 +775,7 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
     document.querySelector(".tv").style.width = Math.ceil(sw + h * 0.056) + "px";
     document.documentElement.style.fontSize = h / 45 + "px";
   };
-  var play = play2, meter = meter2, ended = ended2, bed = bed2, left = left2, start = start2, tune = tune2, tape = tape2, rack = rack2, spot = spot2, draw = draw2, head = head2, playlist = playlist2, saveOwn = saveOwn2, rules = rules2, check = check2, qr = qr2, link = link2, fit = fit2;
+  var play = play2, meter = meter2, ended = ended2, bed = bed2, left = left2, start = start2, tune = tune2, tape = tape2, rack = rack2, spot = spot2, draw = draw2, head = head2, playlist = playlist2, saveOwn = saveOwn2, usage = usage2, rules = rules2, check = check2, qr = qr2, link = link2, fit = fit2;
   const SIM = 0, PUB = 1, $ = (i) => document.getElementById(i), now = () => Date.now() / 1e3;
   /* channel: name, tape colour, picture shape, official YouTube page, stories [title, seconds, video id] */
   const C = window.SHOWS;
@@ -805,7 +824,7 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
   /* three faces of one page: the ordinary page, the big TV, and the tablet remote */
   const REM = SITE && /[?&]remote\b/.test(Q), TV = SITE && !REM && (/[?&]tv\b/.test(Q) || /Tizen|Web0S|WebOS|SmartTV|SMART-TV|HbbTV|BRAVIA|GoogleTV|Android ?TV|VIDAA|CrKey|\bAFT/i.test(navigator.userAgent));
   let net = null, linked = false, splash = TV, errT = "", run1 = false, rq = 0, heard = 0, lost = 0;
-  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0 };
+  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0, hist: {} };
   try {
     if (REM) throw 0;
     const v = JSON.parse(localStorage.getItem(KEY) || "null"), o = v ? null : JSON.parse(localStorage.getItem("kids-tv-1") || "null");
@@ -871,7 +890,7 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
     } catch (e) {
     }
   };
-  for (const o of ["hide", "hid", "gone", "mem", "seen", "lw", "fav", "fvt"]) if (!S[o] || typeof S[o] !== "object") S[o] = {};
+  for (const o of ["hide", "hid", "gone", "mem", "seen", "lw", "fav", "fvt", "hist"]) if (!S[o] || typeof S[o] !== "object") S[o] = {};
   if (!Array.isArray(S.ages)) S.ages = [];
   /* age ranges are a guide; a show is highlighted when no other show suits more of the ages the parent ticked */
   const span = (k) => C[k].a[0] + "\u2013" + C[k].a[1], good = (k) => S.ages.filter((a) => a >= C[k].a[0] && a <= C[k].a[1]);
@@ -922,13 +941,28 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
     const d = new Date(Date.now() - 144e5);
     return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
   };
-  const roll = () => {
-    if (!REM && S.day !== today()) {
-      S.day = today();
-      S.used = 0;
-      S.xtra = 0;
-    }
+  /* TV time: seconds of story per day, kept for five weeks. A day runs from 4 in the morning. */
+  const dnum = (t) => {
+    const a = t.split("-");
+    return Math.round(Date.UTC(a[0], a[1] - 1, a[2]) / 864e5);
   };
+  const roll = () => {
+    if (REM || S.day === today()) return;
+    if (S.day) S.hist[S.day] = Math.round(S.used);
+    S.day = today();
+    S.used = 0;
+    S.xtra = 0;
+    Object.keys(S.hist).forEach((d) => {
+      const n = dnum(S.day) - dnum(d);
+      if (!(n > 0 && n < 36)) delete S.hist[d];
+    });
+  };
+  const dur = (s) => {
+    const m = Math.round(s / 60);
+    return s > 0 && m < 1 ? "under 1 min" : m < 60 ? m + "\xA0min" : Math.floor(m / 60) + "\xA0h" + (m % 60 ? "\xA0" + m % 60 + "\xA0min" : "");
+  };
+  const cap = () => S.lim ? S.lim * 60 + S.xtra : 0, share = () => cap() ? Math.min(100, S.used / cap() * 100) : 0;
+  const useT = () => dur(S.used) + (cap() ? " of " + dur(cap()) : "");
   const toBed = () => {
     if (!S.bt) return Infinity;
     const b = hm(S.bt), w = hm(S.wk), m = mins(), shut = b > w ? m >= b || m < w : m >= b && m < w;
@@ -1134,14 +1168,14 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
     start: () => `<div class="osd"><h2>Welcome</h2><p>Press OK to start the TV</p><button class="go" data-a="go">Start</button></div>`,
     pair: () => PUB && !S.rem ? `<div class="osd"><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><button class="go" data-a="pow">Turn on</button><button data-a="gate">Grown-ups</button></div>` : `<div class="osd pair"><div class="qr">${qr2()}</div><div><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><p>Scan this with the tablet camera to get the remote.</p><p>Or open<br><b>${esc(location.host + location.pathname.replace(/index\.html$|\/$/, ""))}/?remote</b><br>and type <b>${nice(code)}</b></p><button data-a="pow">Turn on here</button></div></div>`,
     key: () => `<form class="osd"><h2>Connect to the TV</h2><p>Type the code shown on the TV screen.</p><input class="f txt" id="rc" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="TV code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><button class="go">Connect</button></form>`,
-    agree: () => `<div class="osd"><h2>Grown-ups first</h2><p>This free app plays shows from YouTube for children. It has no accounts or ads of its own, and remembers settings only on this device.</p><p class="warn"><b>About ads:</b> YouTube may show ads before or during a story, and they are not always made for children. We cannot block or choose them. Stay close when a story starts, and press Skip when it appears.</p><p>By choosing Agree, you accept the <a target="_blank" rel="noopener" href="terms.html">terms and privacy page</a> and the <a target="_blank" rel="noopener" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p><div class="g"><button class="go" data-a="agree">Agree</button><button data-a="back">Not now</button></div></div>`,
+    agree: () => `<div class="osd"><h2>Grown-ups first</h2><p>This free app plays shows from YouTube for children. It has no accounts or ads of its own, and remembers settings only on this device.</p><p class="warn"><b>About ads:</b> YouTube may show ads before or during a story, and they are not always made for children. We cannot block or choose them. Stay close when a story starts, and press Skip when it appears.</p><p>By choosing Agree, you accept the <a target="_blank" rel="noopener" href="terms.html">terms and privacy page</a> and the <a target="_blank" rel="noopener" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.${TV ? "" : ' New here? See <a target="_blank" rel="noopener" href="how-to.html">how to use the TV</a>.'}</p><div class="g"><button class="go" data-a="agree">Agree</button><button data-a="back">Not now</button></div></div>`,
     find: () => `<div class="osd"><h2>Looking for the TV</h2><p>Open the TV page on the TV. This connects by itself.</p>${PUB ? "<p>On the TV, the tablet remote must be switched on in Grown-ups.</p>" : ""}<button data-a="newcode">Type a different code</button></div>`,
     wait: () => `<div class="osd"><h2>Almost there</h2><p>Press OK once on the TV's own remote to start it.</p></div>`,
     roff: () => `<div class="osd"><h2>The TV is off</h2><button class="go" data-a="pow">Turn on</button></div>`,
     now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
     pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
     code: () => `<form class="osd"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><div class="g"><button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
-    parent: () => `<div class="osd"><h2>Parent menu</h2><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">To choose shows, a daily limit and bedtime, switch on the tablet remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the tablet remote" : "Switch on the tablet remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label><p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p><button class="go w" data-a="back">Done</button></div></div>`
+    parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">Shows, daily limit and bedtime need the tablet remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the tablet remote" : "Switch on the tablet remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
   };
   /* every button ends up here; the remote sends the same names to the TV */
   const LIM = [0, 30, 45, 60, 90, 120, 180], half = (a, b) => {
@@ -1344,6 +1378,13 @@ ${S.lim ? `<p>Watched today: ${Math.round(S.used / 60)} of ${Math.round((S.lim *
       K.forEach((k) => {
         if (!(k === S.ch && S.m === "on")) S.at[k] = { i: 0, p: 0 };
       });
+      save();
+      draw2();
+    },
+    unhist() {
+      if (view !== "parent") return;
+      stay();
+      S.hist = {};
       save();
       draw2();
     },
@@ -1677,6 +1718,20 @@ Picture: ${o.wide ? "wide" : "square"}
   };
   /* a pasted show starts with lines such as "Show: name": move those into the boxes above */
   /* ---- parent page: which shows, how long, until when ---- */
+  /* parents see the total for today, and each day of the last week or month */
+  let hr = 7, hs = 0, hl = false, sureH = false;
+  const hdays = () => {
+    const t = dnum(S.day || today()), v = {};
+    v[t] = S.used;
+    Object.keys(S.hist).forEach((d) => v[dnum(d)] = S.hist[d]);
+    const f = Math.min(...Object.keys(v).map(Number)), o = [];
+    for (let i = hr - 1; i >= 0; i--) {
+      const n = t - i, d = new Date(n * 864e5), q = (x) => d.toLocaleDateString([], { ...x, timeZone: "UTC" });
+      o.push({ i, s: v[n] || 0, no: n < f, w: q({ weekday: "short" }), d: d.getUTCDate(), l: i ? q({ weekday: "long", day: "numeric", month: "long" }) : "Today" });
+    }
+    return o;
+  };
+  const hcap = (x) => x.l + ": " + (x.no ? "nothing saved yet" : x.s ? dur(x.s) : "no TV");
   /* reading the guide counts as using the parent page, so it does not close by itself */
   $("panel").addEventListener("scroll", () => {
     if (gd && now() - gt > 30) {
@@ -1778,6 +1833,36 @@ Picture: ${o.wide ? "wide" : "square"}
       }
       return draw2();
     }
+    if (p === "hr") {
+      hr = k;
+      hs = 0;
+      act("stay");
+      return rules2();
+    }
+    if (p === "hb") {
+      hs = k;
+      act("stay");
+      return rules2();
+    }
+    if (p === "hl") {
+      hl = !hl;
+      act("stay");
+      return rules2();
+    }
+    if (p === "hx") {
+      if (sureH) {
+        sureH = false;
+        act("unhist");
+      } else {
+        sureH = true;
+        setTimeout(() => {
+          sureH = false;
+          draw2();
+        }, 5e3);
+        act("stay");
+      }
+      return draw2();
+    }
     if (p === "a") act("all", k);
     if (p === "c") act("check");
   };
@@ -1789,6 +1874,13 @@ Picture: ${o.wide ? "wide" : "square"}
     else act("hide", +d.k, +d.i, !v.checked);
     ok2 = "";
   };
+  $("panel").addEventListener("pointerover", (e) => {
+    const b = e.pointerType === "mouse" && e.target.closest(".br");
+    if ($("hc")) {
+      const x = hdays().find((x2) => x2.i === (b ? +b.dataset.k : hs));
+      if (x) $("hc").textContent = hcap(x);
+    }
+  });
   $("panel").onkeydown = (e) => {
     if (e.key === "Escape") {
       if (gd) {

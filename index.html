@@ -4,6 +4,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="A free, unofficial 1990s-style TV for young children, with gentle shows from official YouTube channels and a clock that grown-ups set.">
 <title>OurKidsTV</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OurKidsTV">
+<meta name="theme-color" content="#6d4024">
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root {
@@ -144,7 +150,7 @@ button:disabled {
   height: 100%;
 }
 .tv {
-  --h:calc(100dvh - 274px);
+  --h:calc(100dvh - 296px);
   position: relative;
   width: min(100%, calc(max(var(--h), 240px)*var(--ar) + 72px));
   background:
@@ -332,6 +338,41 @@ button:disabled {
   font-weight: 400;
   font-size: 29px;
 }
+#day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 20px;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+#day[hidden] {
+  display: none;
+}
+.ub {
+  display: block;
+  flex: 1;
+  min-width: 110px;
+  height: 12px;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.ub[hidden] {
+  display: none;
+}
+.ub s {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 1px;
+  background: currentColor;
+}
+#day .near {
+  color: var(--yel);
+}
 .keys {
   display: flex;
   gap: 8px;
@@ -370,6 +411,32 @@ button:disabled {
 }
 .big .pie {
   width: 40px;
+}
+.big #l2 {
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.big #day {
+  margin: 0 0 0 auto;
+  flex: none;
+}
+.big #dayb {
+  flex: none;
+  width: 90px;
+  min-width: 90px;
+}
+.big #day {
+  flex-wrap: nowrap;
+}
+.big #dayt {
+  display: none;
+}
+.big #day::before {
+  content: "Today";
+}
+.big #l1 {
+  flex: none;
 }
 .big .lcd {
   min-height: 44px;
@@ -928,7 +995,7 @@ button:disabled {
 <div class="front"><span class="brand">Playtron</span><span class="led" id="num" aria-label="Channel">--</span><span class="grow"></span>
 <button class="k" id="pause">Pause</button><button class="k" id="dn" aria-label="Channel down">CH −</button><button class="k" id="up" aria-label="Channel up">CH +</button><button class="k" id="vd" aria-label="Volume down">VOL −</button><button class="k" id="vu" aria-label="Volume up">VOL +</button><button class="k" id="bigb" aria-pressed="false">Bigger</button><button class="k" id="pow">Power</button></div></div>
 <aside class="rack" id="rack" aria-label="Video tapes for this show"><div class="ri"><div class="rh" id="rh"></div><div class="rt" id="rt"></div></div></aside></div>
-<div class="stand"><div class="deck"><div class="pie" id="pie" role="img" aria-label="Time left"></div><div class="lcd"><b id="l1"></b><span id="l2" aria-live="polite"></span></div><div class="keys"><button class="k" id="gb" aria-expanded="false">Guide</button><button class="k" id="tb">Tapes</button><button class="k" id="gate">Grown-ups</button><button class="k" id="ccb" aria-pressed="false">Subtitles</button></div></div></div>
+<div class="stand"><div class="deck"><div class="pie" id="pie" role="img" aria-label="Time left"></div><div class="lcd"><b id="l1"></b><span id="l2" aria-live="polite"></span><span id="day" role="img"><span id="dayt"></span><i id="dayb" class="ub" hidden><s></s></i></span></div><div class="keys"><button class="k" id="gb" aria-expanded="false">Guide</button><button class="k" id="tb">Tapes</button><button class="k" id="gate">Grown-ups</button><button class="k" id="ccb" aria-pressed="false">Subtitles</button></div></div></div>
 </main></div>
 <style>
 .osd {
@@ -951,7 +1018,26 @@ button:disabled {
   color: var(--yel);
   font-weight: 400;
 }
+.use {
+  width: min(100%, 420px);
+}
+.use p {
+  margin: 0 0 6px;
+}
+.use .near {
+  color: var(--yel);
+}
+.tvmode .use {
+  width: 92%;
+}
+.tvmode .use p {
+  margin: 0;
+}
 @media (max-width: 480px) {
+  #day {
+    font-size: 18px;
+    white-space: normal;
+  }
   .osd {
     padding: 8px 12px;
     gap: 8px;
@@ -1349,6 +1435,9 @@ button:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.tvmode #day {
+  display: none;
+}
 .tvmode .lcd b {
   font-size: 3.6vh;
   margin-right: 2vh;
@@ -1370,7 +1459,10 @@ button:disabled {
   outline-offset: .4vh;
 }
 .tvmode .g {
-  width: 70%;
+  width: 88%;
+}
+.tvmode .use ~ .g {
+  gap: 1.4vh;
 }
 .tvmode .pair .qr {
   width: 40vh;
@@ -1674,6 +1766,171 @@ button:disabled {
     monospace;
   overflow-wrap: anywhere;
 }
+#panel .big2 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0 0 8px;
+}
+.big2 small {
+  font-size: 18px;
+  font-weight: 700;
+}
+.usage {
+  --bar:#142c9c;
+  --soft:#5d4f43;
+  --warm:#8a4b00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .usage {
+    --bar:#9db4ff;
+    --soft:#c5bcae;
+    --warm:#ffc861;
+  }
+}
+:root[data-theme=dark] .usage {
+  --bar:#9db4ff;
+  --soft:#c5bcae;
+  --warm:#ffc861;
+}
+.usage .ub {
+  height: 22px;
+  color: var(--bar);
+  border-width: 2px;
+  border-radius: 6px;
+}
+.usage .ub s {
+  border-radius: 2px;
+}
+.usage .ub.near {
+  color: var(--warm);
+}
+.seg {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 12px;
+}
+.seg .k[aria-pressed=true] {
+  background: var(--osd);
+  box-shadow: inset 0 0 0 2px var(--yel);
+}
+#panel #hc {
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+.pl {
+  position: relative;
+  display: flex;
+  height: 190px;
+  border-bottom: 2px solid var(--soft);
+}
+.br {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  cursor: pointer;
+}
+.br s {
+  display: block;
+  width: min(44px, calc(100% - 4px));
+  background: var(--bar);
+  border-radius: 4px 4px 0 0;
+  opacity: .72;
+}
+.n30 .br s {
+  width: calc(100% - 2px);
+  border-radius: 3px 3px 0 0;
+}
+.br:hover s,
+.br[aria-pressed=true] s {
+  opacity: 1;
+}
+.br em {
+  font: 700 13px/1.3 Archivo, sans-serif;
+  white-space: nowrap;
+}
+.lim {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--soft);
+  pointer-events: none;
+}
+.hr {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 6px;
+}
+.lg {
+  font-size: 14px;
+  color: var(--soft);
+}
+.lg::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  border-top: 2px dashed var(--soft);
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.usage .lk {
+  max-width: none;
+}
+#panel a {
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.xs {
+  display: flex;
+  font-size: 13px;
+  color: var(--soft);
+  padding-top: 4px;
+}
+.xs span {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.n30 .xs span {
+  display: flex;
+  justify-content: center;
+}
+.n30 .xs span:last-child {
+  justify-content: flex-end;
+}
+.ht {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 520px;
+}
+.ht th,
+.ht td {
+  padding: 6px 0;
+  border-bottom: 1px solid #8885;
+  text-align: start;
+  font-weight: 500;
+}
+.ht td {
+  text-align: end;
+  font-weight: 700;
+}
+#panel .fine {
+  font-size: 14px;
+  opacity: .85;
+}
 #panel h4 {
   margin: 16px 0 2px;
   font-size: 16px;
@@ -1767,6 +2024,7 @@ button:disabled {
 <section class="note"><h2>For grown-ups</h2><p>A free TV for young children. Stories play from official or studio-linked YouTube channels in YouTube's own player, so its logo and titles can still appear. <b>YouTube may also show ads, and they are not always made for children.</b> We cannot block or choose them, so stay close when a story starts and press Skip when it appears. If a video does not start by itself, press play on it.</p>
 <p><b>Unofficial project.</b> It is not connected to or approved by the shows, their studios or YouTube. All shows, names and characters belong to their owners.</p>
 <p>To watch on a big TV, open <a href="?tv">the TV page</a> there.</p>
+<p><b>New here?</b> Read <a href="how-to.html">how to use the TV</a>. It also explains what the TV remembers, and how to put it on your Home Screen.</p>
 <p><a href="shows.html">The show list</a> · <a href="add-a-show.html">How to add a show</a> · <a href="terms.html">Terms and privacy</a><span hidden> · <a id="repo" href="#">Make your own version</a></span></p>
 <p>Version: 29 December 2026, 25 channels.</p></section>
 <script src="shows.js"></script>

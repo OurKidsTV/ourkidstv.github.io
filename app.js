@@ -274,7 +274,7 @@
           $("screen").innerHTML = m ? osd[m]() : key === "z" ? sleepArt : key === "snow" ? '<div class="snow"></div>' : `<div class="off">${S.lock ? "The TV is locked. A grown-up can unlock it below." : S.bud > 0 ? "Press Power to carry on" : "Press Power"}</div>`;
         }
         const fo = $("pin") || $("rc") || TV && $("screen").querySelector("button");
-        if (fo) fo.focus({ preventScroll: true });
+        if (fo && !(fo.id === "pin" && !TV && touch1())) fo.focus({ preventScroll: true });
       }
     }
     if ($("pin")) $("err").textContent = errT;
@@ -828,7 +828,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
   /* three faces of one page: the ordinary page, the big TV, and the tablet remote */
   const REM = SITE && /[?&]remote\b/.test(Q), TV = SITE && !REM && (/[?&]tv\b/.test(Q) || /Tizen|Web0S|WebOS|SmartTV|SMART-TV|HbbTV|BRAVIA|GoogleTV|Android ?TV|VIDAA|CrKey|\bAFT/i.test(navigator.userAgent));
   let net = null, linked = false, splash = TV, errT = "", run1 = false, rq = 0, heard = 0, lost = 0;
-  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0, hist: {}, lock: 0, lki: 0 };
+  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0, hist: {}, lock: 0 };
   try {
     if (REM) throw 0;
     const v = JSON.parse(localStorage.getItem(KEY) || "null"), o = v ? null : JSON.parse(localStorage.getItem("kids-tv-1") || "null");
@@ -1166,6 +1166,9 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     for (let k = 0; k < v; k++) s += ep(k)[1];
     return s <= allow() + 300;
   };
+  const DEV = /iPad|iPhone|iPod/.test(navigator.userAgent) || /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 ? "ios" : /Android/.test(navigator.userAgent) ? "android" : "", touch1 = () => matchMedia("(pointer:coarse)").matches;
+  /* number buttons in the picture, so a tablet does not open its own keyboard */
+  const pad = () => TV ? "" : `<div class="pad" role="group" aria-label="Numbers">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((n) => `<button type="button" data-n="${n}">${n}</button>`).join("")}</div>`;
   const osd = {
     ask: () => `<div class="osd"><h2>How long shall we watch?</h2><div class="g"><button data-s="1"${okS(1) ? "" : " disabled"}>1 story</button><button data-s="2"${okS(2) ? "" : " disabled"}>2 stories</button><button data-t="15">${Math.min(15, Math.floor(allow() / 60))} minutes</button><button data-t="30"${allow() > 960 ? "" : " disabled"}>${allow() > 960 ? Math.min(30, Math.floor(allow() / 60)) : 30} minutes</button><label class="w"><input type="checkbox" id="fin"${S.fin ? " checked" : ""}>With minutes, let the last story finish</label></div></div>`,
     stop: () => `<div class="osd"><h2>${toBed() < 300 ? "It is bedtime" : "That is all for today"}</h2><p>${toBed() < 300 ? "The TV will be back in the morning." : "More stories tomorrow."}</p><button data-a="gate">Grown-ups</button></div>`,
@@ -1177,9 +1180,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     wait: () => `<div class="osd"><h2>Almost there</h2><p>Press OK once on the TV's own remote to start it.</p></div>`,
     roff: () => `<div class="osd"><h2>The TV is off</h2><button class="go" data-a="pow">Turn on</button></div>`,
     now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
-    lock: () => `<div class="osd"><h2>Child lock</h2><p>All the buttons disappear, and only the story stays. To unlock, hold the button under the picture and type your code.</p><p>A website cannot lock the tablet itself. To keep a child from leaving the TV, also use the tablet's own lock. ${PUB ? '<a target="_blank" rel="noopener" href="how-to.html#lock">See how</a>' : ""}</p><div class="g"><button class="go" data-a="lockon">Lock now</button><button data-a="back">Not now</button></div></div>`,
+    lock: () => `<div class="osd"><h2>Child lock</h2><p>All the buttons disappear. If the child leaves the TV, the story stops and waits.</p><p class="warn">${DEV === "ios" ? `<b>To keep the child in the TV:</b> after locking, press the ${/iPhone|iPod/.test(navigator.userAgent) ? "iPhone\u2019s side" : "iPad\u2019s top"} button (or Home button) 3 times and tap Start.` : DEV === "android" ? "<b>To keep the child in the TV:</b> after locking, open the recent apps, tap the icon above this page and choose Pin." : "<b>On a computer,</b> a child can still close the full screen. On a tablet, its own lock can prevent that."}${PUB ? ` <a target="_blank" rel="noopener" href="how-to.html#lock">${DEV ? "First time? Set it up here" : "See how"}</a>` : ""}</p><div class="g"><button class="go" data-a="lockon">Lock now</button><button data-a="back">Not now</button></div></div>`,
+    away: () => `<div class="osd"><h2>The story is waiting</h2><button class="go" data-a="cont">Back to the story</button></div>`,
     pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
-    code: () => `<form class="osd"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><div class="g"><button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
+    code: () => `<form class="osd${TV ? "" : " cd"}${S.pin ? "" : " see"}"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="${TV ? "numeric" : "none"}" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p>${pad()}<div class="g${TV ? "" : " g3"}">${TV ? "" : '<button type="button" data-n="x" aria-label="Delete the last number">Delete</button>'}<button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
     parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">Shows, daily limit and bedtime need the tablet remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the tablet remote" : "Switch on the tablet remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
   };
   /* every button ends up here; the remote sends the same names to the TV */
@@ -1414,12 +1418,11 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     /* child lock: this page's buttons go away until the code is typed */
     lock(y) {
       if (TV || REM || S.m !== "on" || !S.pin) return;
-      if (!y && !S.lki) {
+      if (!y) {
         view = "lock";
         errT = "";
         return draw2();
       }
-      S.lki = 1;
       S.lock = 1;
       S.paused = false;
       view = "";
@@ -1436,14 +1439,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       goal = "unlock";
       errT = "";
       view = "code";
-      clearTimeout(lkT);
-      lkT = setTimeout(() => {
-        if (S.lock && view === "code") {
-          view = "";
-          errT = "";
-          draw2();
-        }
-      }, 45e3);
+      lkW();
       draw2();
     },
     gate() {
@@ -1566,6 +1562,16 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }
   };
   let lkT = 0;
+  const lkW = () => {
+    clearTimeout(lkT);
+    lkT = setTimeout(() => {
+      if (S.lock && view === "code") {
+        view = "";
+        errT = "";
+        draw2();
+      }
+    }, 45e3);
+  };
   const lockOk = (c2, a) => c2 === "unlock" || c2 === "code" || c2 === "do" && (a === "play" || a === "back");
   const act = (c2, ...a) => {
     if (!REM) return S.lock && !lockOk(c2, a[0]) ? void 0 : DO[c2](...a);
@@ -1599,9 +1605,31 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     if (d.a === "retry") return play2();
     if (d.a === "gate") return act("gate");
     if (d.a === "cc") return act("cc");
+    if (d.n !== void 0) {
+      const f = $("pin");
+      if (!f) return;
+      if (S.lock) lkW();
+      f.value = d.n === "x" ? f.value.slice(0, -1) : (f.value + d.n).slice(0, 4);
+      $("err").textContent = "";
+      errT = "";
+      if (S.pin && f.value.length === 4) {
+        const v = f.value;
+        setTimeout(() => {
+          if ($("pin") === f && f.value === v) {
+            f.value = "";
+            act("code", v);
+          }
+        }, 180);
+      }
+      return;
+    }
     if (d.a === "lockon") {
       full(true);
       return act("lock", 1);
+    }
+    if (d.a === "cont") {
+      if (fsOk && !FE()) ask4();
+      return act("do", "back");
     }
     if (d.a === "rules") {
       panel = true;
@@ -1677,6 +1705,12 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       const e = FD.documentElement, q = (e.requestFullscreen || e.webkitRequestFullscreen).call(e, { navigationUI: "hide" });
       q && q.catch && q.catch(() => {
       });
+      try {
+        const k = navigator.keyboard;
+        k && k.lock && k.lock(["Escape"]).catch(() => {
+        });
+      } catch (_) {
+      }
     } catch (_) {
     }
   };
@@ -1704,12 +1738,17 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     draw2();
   };
   ["fullscreenchange", "webkitfullscreenchange"].forEach((n) => FD.addEventListener(n, () => {
-    if (!FE() && !S.lock) full(false);
+    if (FE()) return;
+    if (S.lock) away();
+    else full(false);
   }));
   $("fsb").onclick = () => full(!FD.body.classList.contains("full"));
+  const look = () => {
+    if (!TV) $("screen").scrollIntoView({ block: "nearest" });
+  };
   $("lkb").onclick = () => {
-    if (S.lki && S.m === "on") full(true);
     act("lock");
+    look();
   };
   /* unlocking needs a long press, so a quick tap by a child does not stop the story */
   let hold1 = 0;
@@ -1730,8 +1769,24 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
   ulk.onclick = (e) => {
     if (e.detail === 0) act("unlock");
   };
-  FD.addEventListener("click", (e) => {
-    if (S.lock && fsOk && !FE() && !e.target.closest("#ulk")) ask4();
+  /* no website can stop a child from leaving it, so the story stops there and waits */
+  const away = () => {
+    if (S.lock && !TV && !REM && S.m === "on" && !view) {
+      meter2();
+      view = "away";
+      save();
+      draw2();
+    }
+  };
+  FD.addEventListener("visibilitychange", () => {
+    if (FD.hidden) away();
+  });
+  addEventListener("pagehide", away);
+  addEventListener("beforeunload", (e) => {
+    if (S.lock && S.m === "on") {
+      e.preventDefault();
+      e.returnValue = "";
+    }
   });
   addEventListener("popstate", () => {
     if (S.lock) try {
@@ -1739,7 +1794,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     } catch (_) {
     }
   });
-  $("gate").onclick = () => act("gate");
+  $("gate").onclick = () => {
+    act("gate");
+    look();
+  };
   $("ccb").onclick = () => act("cc");
   const favs = (b) => {
     const a = b.dataset.f.split(",");

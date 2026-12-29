@@ -1011,6 +1011,51 @@ button:disabled {
   gap: 14px;
   text-align: center;
 }
+.cd {
+  gap: 8px;
+}
+.cd h2 {
+  font-size: clamp(24px, 3.4vw, 38px);
+}
+.cd .f {
+  min-height: 44px;
+  height: 44px;
+  font-size: 30px;
+  padding: 0 0 0 .4em;
+}
+.cd.see .f {
+  -webkit-text-security: none;
+}
+.cd .err:empty {
+  display: none;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 380px);
+}
+.pad button {
+  font-size: 28px;
+  padding: 0;
+}
+.osd .pad button,
+.cd .g3 button {
+  min-height: 48px;
+  padding: 0 4px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.osd .g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 380px);
+}
+@media (pointer: coarse) {
+  .cd .f {
+    pointer-events: none;
+  }
+}
 .osd .warn {
   border: 2px solid var(--yel);
   border-radius: 6px;
@@ -1035,11 +1080,13 @@ button:disabled {
 .tvmode .use p {
   margin: 0;
 }
-@media (max-width: 480px) {
+@media (max-width: 900px) {
   #day {
     font-size: 18px;
     white-space: normal;
   }
+}
+@media (max-width: 480px) {
   .osd {
     padding: 8px 12px;
     gap: 8px;

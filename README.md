@@ -13,7 +13,7 @@ Open the website link on a computer, tablet or phone. A grown-up agrees to the t
 - **Add a show:** on the same page, choose Add a show and paste a YouTube link or playlist. Use Copy to share to send your show to another family. The full guide is in `add-a-show.html`.
 - **Subtitles:** the Subtitles button turns YouTube's English subtitles on or off. Many are automatic, so small mistakes happen, and some videos have none.
 - **New here?** Read `how-to.html`: buttons, limits, what the TV remembers, Home Screen and help.
-- **On a tablet:** Full screen hides the browser's bars, and Child lock hides all the buttons until your code is typed.
+- **On a tablet:** Full screen hides the browser's bars, and Child lock hides all the buttons until your code is typed, and stops the story if the child leaves. The guide shows how to add the tablet's own lock.
 - **See the TV time:** the display shows today's total, and the grown-ups page has a chart of the last week or month.
 - **Need ideas?** See the show list in `shows.html`.
 

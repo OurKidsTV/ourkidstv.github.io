@@ -21,7 +21,7 @@
         height: "100%",
         host: "https://www.youtube-nocookie.com",
         videoId: ep()[2],
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, ...S.cc ? { cc_load_policy: 1, ...S.ch < 30 ? { cc_lang_pref: "en" } : {} } : {}, start: Math.floor(off(ep()) + A().p), origin: location.origin },
+        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, ...S.cc ? { cc_load_policy: 1, ...!C[S.ch].own ? { cc_lang_pref: "en" } : {} } : {}, start: Math.floor(off(ep()) + A().p), origin: location.origin },
         events: {
           onReady: (e) => {
             if (me !== run) return;
@@ -836,6 +836,9 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     25: '<path d="M24 8a12 12 0 0 1 7 21.7c-1.5 1.2-2 2.3-2 4.3H19c0-2-.5-3.1-2-4.3A12 12 0 0 1 24 8z" fill="#ffe27a" stroke="#fff" stroke-width="2"/><path d="M20 37h8M21 41h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
     26: '<g fill="#fff4dc"><ellipse cx="24" cy="31" rx="10" ry="8"/><ellipse cx="11" cy="22" rx="4" ry="5.5"/><ellipse cx="19" cy="14" rx="4" ry="5.5"/><ellipse cx="29" cy="14" rx="4" ry="5.5"/><ellipse cx="37" cy="22" rx="4" ry="5.5"/></g>',
     27: '<path d="M24 34c-1 3 2 4 0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M24 7c7.500 0 12.500 5.500 12.500 12.500S29 34 24 34 11.500 26.500 11.500 19.500 16.500 7 24 7z" fill="#e8543f"/><path d="M24 33l3 4h-6z" fill="#e8543f"/><path d="M17 18q1-6 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
+    28: '<path d="M24 9v29a4 4 0 0 1-8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M7 25a17 15 0 0 1 34 0c-3-3-6-3-8.500 0-3-3-14-3-17 0-2.500-3-5.500-3-8.500 0z" fill="#ffd98a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+    29: '<path d="M24 7l12 15h-6l9 11H9l9-11h-6z" fill="#8fd08a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M24 33v8" stroke="#f3d9a4" stroke-width="5" stroke-linecap="round"/>',
+    60: '<circle cx="22" cy="22" r="13" fill="#a9d8f0" stroke="#fff" stroke-width="3"/><path d="M9 22h26M22 9c-7 8-7 18 0 26M22 9c7 8 7 18 0 26" fill="none" stroke="#fff" stroke-width="2"/><path d="M32 32l8 8" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>',
     15: '<path d="M24 8L7 23h5v16h24V23h5z" fill="#fff4dc"/><path d="M18 39V29a6 6 0 0 1 12 0v10z" fill="#6d4024"/>'
   };
   const STAR = '<path d="M24 8l4.7 10.3 11.3 1.2-8.4 7.6 2.3 11.1L24 32.6l-9.9 5.6 2.3-11.1L8 19.5l11.3-1.2z" fill="#fff"/>';
@@ -1172,7 +1175,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       if (S.cc) {
         pl.loadModule("captions");
         const t = pl.getOption("captions", "track");
-        pl.setOption("captions", "track", { languageCode: S.ch < 30 ? "en" : t && t.languageCode || "en" });
+        pl.setOption("captions", "track", { languageCode: !C[S.ch].own ? "en" : t && t.languageCode || "en" });
       } else {
         pl.setOption("captions", "track", {});
         pl.unloadModule("captions");

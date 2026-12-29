@@ -1430,5 +1430,65 @@ window.SHOWS = {
       ["The Labyrinth, Part 1", "19:51", "35XpWBZ-MgU"],
       ["The Labyrinth, Part 2", "20:56", "K83eKMMRb8c"]
     ]
+  },
+  61: {
+    name: "The Busy World of Richard Scarry",
+    from: "https://www.youtube.com/@thebusyworldofrichardscarry",
+    ages: [3, 7],
+    calm: false,
+    picture: "wide",
+    color: "#4a7d3a",
+    episodes: [
+      ["The Best Birthday Present Ever", "24:11", "EDtLldWbAw0"],
+      ["The Talking Bread", "24:11", "TJCg0bN7M_A"],
+      ["Mr. Raccoon's Different Day", "24:11", "ZFh5iQLCdzE"],
+      ["The Best Mistake Ever", "24:12", "DZhHFU8npo4"],
+      ["Mr. Frumble's New Cars", "24:11", "m9tqmzhlzLU"],
+      ["The Snowstorm", "24:12", "Sn_eFMb6-bM"],
+      ["The Missing Bananas", "24:11", "AKSyEYbosHo"],
+      ["A Trip to the Moon", "24:11", "L6HGiHtUhFA"],
+      ["Hat Pie", "24:12", "XlCxttoi6Bc"],
+      ["A Big Operation", "24:12", "0OzrC5N8pAc"],
+      ["Sergeant Murphy's Day Off", "24:12", "LsDFr5et_hI"],
+      ["Busytown Regatta", "23:15", "hqJXdOH-Ex4"],
+      ["The Big Story", "23:17", "pinhoCg5Dn4"],
+      ["The Field Trip", "23:13", "eyvOogPLf-E"],
+      ["Captain Willy and the Pirates", "23:15", "653WzRH-Fxg"],
+      ["Young Vikings", "23:14", "wZY-sorTqbg"],
+      ["High Flyers", "23:15", "Kvt1ImTJctw"],
+      ["The Big Move", "23:14", "XtKxfJFq8Ig"],
+      ["Ambulance Cake", "23:16", "FP1QxVYE4dY"],
+      ["Sergeant Murphy's Deputy", "23:15", "FDJF8NawlHo"],
+      ["The Biggest Storm Ever", "23:15", "TFWLubyVuxg"],
+      ["No Time for Bananas", "23:15", "sWbKfyrzAi4"],
+      ["Grand Hotel", "23:15", "HK4XTDlN2kw"],
+      ["Lowly Breaks His Leg", "23:15", "zkP_ZOa50XY"],
+      ["A Newspaper Mom", "23:16", "Eos-5ZDCf-Y"],
+      ["The Knights of Busytown", "22:18", "7pjOvlZXOOk"],
+      ["Billy Dog Gets Glasses", "22:19", "EZCPW2i5PYU"],
+      ["The Big Dare", "22:19", "wZ9AIzZc4C0"],
+      ["The Best Birthday Party Ever", "22:21", "d_9AHuvJY4g"]
+    ]
+  },
+  62: {
+    name: "Life with Louie",
+    from: "https://www.youtube.com/@OfficialLouieAnderson",
+    ages: [7, 9],
+    calm: false,
+    picture: "wide",
+    color: "#5a5fa8",
+    episodes: [
+      ["Dad Gets Canned", "21:35", "YjS5C5HfnH8"],
+      ["Raindrops Keep Falling on My Bed", "21:32", "qawoJmr3R74"],
+      ["The Fourth Thursday in November", "21:34", "Sme-OffUViA"],
+      ["Lake Winnibigoshish", "21:27", "t6KvWZ-Ounk"],
+      ["A Fish Called Pepper", "21:32", "mcnqpgkgewE"],
+      ["Behind Every Good Coach", "21:33", "u6l38flEb6g"],
+      ["A Live Miracle in Cedar Knoll", "21:34", "uC2n3UY_g2g"],
+      ["Pains, Grains and Allergy Shots", "21:32", "sObyVoCr00I"],
+      ["A Christmas Surprise for Mrs. Stillman", "21:29", "FKHY2LLnJyE"],
+      ["Tracks of My Deers", "21:33", "ZhBa1BClm34"],
+      ["When Cedar Knoll Freezes Over", "21:33", "W8eRFH_UR9c"]
+    ]
   }
 };

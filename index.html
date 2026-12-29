@@ -1357,6 +1357,71 @@ button:disabled {
 .off .k {
   margin-top: 14px;
 }
+.osd .one {
+  color: var(--yel);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+.osd h2 + .one {
+  margin-top: -4px;
+}
+.osd .hint {
+  font-size: .88em;
+  margin: 0;
+}
+.osd .col {
+  grid-template-columns: minmax(0, 1fr);
+}
+.osd .col button {
+  overflow: hidden;
+}
+.osd .col b {
+  font-weight: 400;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.osd .col small {
+  font-size: .85em;
+  color: #d3dcff;
+  white-space: nowrap;
+}
+.cwh {
+  margin: 0;
+  padding: 8px 12px 6px;
+  background: #0c1758;
+  color: var(--yel);
+  font: 800 13px/1.2 Archivo, sans-serif;
+}
+.cw .row i {
+  background: #17693a;
+  color: #fff;
+  font-size: 22px;
+}
+.lb {
+  position: relative;
+}
+.lb small {
+  font: 600 12px/1.3 Archivo, sans-serif;
+  color: #4a4f66;
+}
+.lb u {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--c);
+  text-decoration: none;
+}
+.tvmode .lb small {
+  font-size: 1.9vh;
+}
 .osd .txt {
   width: 260px;
   font-size: 30px;

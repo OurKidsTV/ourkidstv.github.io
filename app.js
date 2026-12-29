@@ -1173,10 +1173,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     ask: () => `<div class="osd"><h2>How long shall we watch?</h2><div class="g"><button data-s="1"${okS(1) ? "" : " disabled"}>1 story</button><button data-s="2"${okS(2) ? "" : " disabled"}>2 stories</button><button data-t="15">${Math.min(15, Math.floor(allow() / 60))} minutes</button><button data-t="30"${allow() > 960 ? "" : " disabled"}>${allow() > 960 ? Math.min(30, Math.floor(allow() / 60)) : 30} minutes</button><label class="w"><input type="checkbox" id="fin"${S.fin ? " checked" : ""}>With minutes, let the last story finish</label></div></div>`,
     stop: () => `<div class="osd"><h2>${toBed() < 300 ? "It is bedtime" : "That is all for today"}</h2><p>${toBed() < 300 ? "The TV will be back in the morning." : "More stories tomorrow."}</p><button data-a="gate">Grown-ups</button></div>`,
     start: () => `<div class="osd"><h2>Welcome</h2><p>Press OK to start the TV</p><button class="go" data-a="go">Start</button></div>`,
-    pair: () => PUB && !S.rem ? `<div class="osd"><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><button class="go" data-a="pow">Turn on</button><button data-a="gate">Grown-ups</button></div>` : `<div class="osd pair"><div class="qr">${qr2()}</div><div><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><p>Scan this with the tablet camera to get the remote.</p><p>Or open<br><b>${esc(location.host + location.pathname.replace(/index\.html$|\/$/, ""))}/?remote</b><br>and type <b>${nice(code)}</b></p><button data-a="pow">Turn on here</button></div></div>`,
+    pair: () => PUB && !S.rem ? `<div class="osd"><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><button class="go" data-a="pow">Turn on</button><button data-a="remote">Use a phone as the remote</button><button data-a="gate">Grown-ups</button></div>` : `<div class="osd pair"><div class="qr">${qr2()}</div><div><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><p>Scan this with the camera of a phone or tablet. It becomes the remote.</p><p>Or open<br><b>${esc(location.host + location.pathname.replace(/index\.html$|\/$/, ""))}/?remote</b><br>and type <b>${nice(code)}</b></p><button data-a="pow">Turn on here</button></div></div>`,
     key: () => `<form class="osd"><h2>Connect to the TV</h2><p>Type the code shown on the TV screen.</p><input class="f txt" id="rc" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="TV code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><button class="go">Connect</button></form>`,
     agree: () => `<div class="osd"><h2>Grown-ups first</h2><p>This free app plays shows from YouTube for children. It has no accounts or ads of its own, and remembers settings only on this device.</p><p class="warn"><b>About ads:</b> YouTube may show ads before or during a story, and they are not always made for children. We cannot block or choose them. Stay close when a story starts, and press Skip when it appears.</p><p>By choosing Agree, you accept the <a target="_blank" rel="noopener" href="terms.html">terms and privacy page</a> and the <a target="_blank" rel="noopener" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.${TV ? "" : ' New here? See <a target="_blank" rel="noopener" href="how-to.html">how to use the TV</a>.'}</p><div class="g"><button class="go" data-a="agree">Agree</button><button data-a="back">Not now</button></div></div>`,
-    find: () => `<div class="osd"><h2>Looking for the TV</h2><p>Open the TV page on the TV. This connects by itself.</p>${PUB ? "<p>On the TV, the tablet remote must be switched on in Grown-ups.</p>" : ""}<button data-a="newcode">Type a different code</button></div>`,
+    find: () => `<div class="osd"><h2>Looking for the TV</h2><p>Open the TV page on the TV. This connects by itself.</p>${PUB ? "<p>On the TV, first choose \u201CUse a phone as the remote\u201D.</p>" : ""}<button data-a="newcode">Type a different code</button></div>`,
     wait: () => `<div class="osd"><h2>Almost there</h2><p>Press OK once on the TV's own remote to start it.</p></div>`,
     roff: () => `<div class="osd"><h2>The TV is off</h2><button class="go" data-a="pow">Turn on</button></div>`,
     now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
@@ -1184,7 +1184,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     away: () => `<div class="osd"><h2>The story is waiting</h2><button class="go" data-a="cont">Back to the story</button></div>`,
     pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
     code: () => `<form class="osd${TV ? "" : " cd"}${S.pin ? "" : " see"}"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="${TV ? "numeric" : "none"}" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p>${pad()}<div class="g${TV ? "" : " g3"}">${TV ? "" : '<button type="button" data-n="x" aria-label="Delete the last number">Delete</button>'}<button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
-    parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">Shows, daily limit and bedtime need the tablet remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the tablet remote" : "Switch on the tablet remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
+    parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">For shows, daily limit and bedtime, use a phone or tablet as the remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the phone or tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the phone remote" : "Use a phone as the remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
   };
   /* every button ends up here; the remote sends the same names to the TV */
   const LIM = [0, 30, 45, 60, 90, 120, 180], half = (a, b) => {
@@ -1205,6 +1205,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     pow() {
       if (S.m === "asleep") return;
       if (PUB && !S.ok) {
+        goal = "ask";
         view = "agree";
         return draw2();
       }
@@ -1415,6 +1416,14 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       if (b) b.textContent = "Subtitles: " + (S.cc ? "on" : "off");
       tell("Subtitles " + (S.cc ? "on" : "off"));
     },
+    /* the short way on a TV: agree, code, then the square code to scan */
+    remote() {
+      if (!TV || S.rem || S.m === "on") return;
+      goal = "rem";
+      errT = "";
+      view = PUB && !S.ok ? "agree" : "code";
+      draw2();
+    },
     /* child lock: this page's buttons go away until the code is typed */
     lock(y) {
       if (TV || REM || S.m !== "on" || !S.pin) return;
@@ -1444,6 +1453,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     },
     gate() {
       if (PUB && !S.ok) {
+        goal = "ask";
         view = "agree";
         return draw2();
       }
@@ -1493,6 +1503,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       } else if (goal === "unlock") {
         S.lock = 0;
         view = "";
+      } else if (goal === "rem") {
+        S.rem = true;
+        view = "";
+        if (!net) link2();
       } else {
         view = "parent";
         stay(90);
@@ -1506,6 +1520,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
         S.ok = 1;
         view = "";
         save();
+        if (goal === "rem") {
+          view = "code";
+          return draw2();
+        }
         return DO.pow();
       }
       if (a === "play") {
@@ -1604,6 +1622,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }
     if (d.a === "retry") return play2();
     if (d.a === "gate") return act("gate");
+    if (d.a === "remote") return act("remote");
     if (d.a === "cc") return act("cc");
     if (d.n !== void 0) {
       const f = $("pin");

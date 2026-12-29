@@ -8,7 +8,7 @@ A free 1990s-style TV for young children. It plays 900 gentle stories on 25 chan
 
 Open the website link on a computer, tablet or phone. A grown-up agrees to the terms, chooses a 4-digit code, and picks how long to watch.
 
-- **On a big TV:** open the same address in the TV's browser with `?tv` at the end.
+- **On a big TV:** open the same address in the TV's browser with `?tv` at the end. Choose "Use a phone as the remote" there and scan the square code. Step by step: `how-to.html`.
 - **Choose shows, a daily limit, bedtime and ages:** Grown-ups → Define desired shows, limits and bedtime.
 - **Add a show:** on the same page, choose Add a show and paste a YouTube link or playlist. Use Copy to share to send your show to another family. The full guide is in `add-a-show.html`.
 - **Subtitles:** the Subtitles button turns YouTube's English subtitles on or off. Many are automatic, so small mistakes happen, and some videos have none.
@@ -40,7 +40,7 @@ To change the shows for everyone who uses your link, open `shows.js`, press the 
 | `index.html` | The page and its look |
 | `app.js` | How the TV works |
 | `terms.html` | Terms and privacy. Keep it correct if you change the app |
-| `fonts.css`, `qr.js` | Lettering, and the square code for the tablet remote |
+| `fonts.css`, `qr.js` | Lettering, and the square code for the remote |
 
 ## If you publish a copy
 
@@ -48,7 +48,7 @@ To change the shows for everyone who uses your link, open `shows.js`, press the 
 - Keep it free, keep the unofficial note, and do not cover or change YouTube's player or its ads.
 - Do not add ads, sign-ups or visitor tracking. The app is for children, and privacy laws for children may apply to you.
 - YouTube's [rules for developers](https://developers.google.com/youtube/terms/developer-policies) ask that an app for children is reported to Google as child-directed. [Google explains how](https://support.google.com/webmasters/answer/3221080).
-- The tablet remote uses free public relay services and is off by default. It suits one home, not a large group.
+- The phone or tablet remote uses free public relay services and is off by default. It suits one home, not a large group.
 
 ## License
 

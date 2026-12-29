@@ -408,6 +408,7 @@ button:disabled {
 .big .deck {
   padding: 4px 12px;
   flex-wrap: nowrap;
+  width: min(100%, 1160px);
 }
 .big .pie {
   width: 40px;
@@ -993,9 +994,10 @@ button:disabled {
 <main class="set">
 <div class="duo"><div class="tv"><div class="badge" id="badge" role="img"></div><div class="tube"><div class="screen" id="screen"></div></div>
 <div class="front"><span class="brand">Playtron</span><span class="led" id="num" aria-label="Channel">--</span><span class="grow"></span>
-<button class="k" id="pause">Pause</button><button class="k" id="dn" aria-label="Channel down">CH −</button><button class="k" id="up" aria-label="Channel up">CH +</button><button class="k" id="vd" aria-label="Volume down">VOL −</button><button class="k" id="vu" aria-label="Volume up">VOL +</button><button class="k" id="bigb" aria-pressed="false">Bigger</button><button class="k" id="pow">Power</button></div></div>
+<button class="k" id="pause">Pause</button><button class="k" id="dn" aria-label="Channel down">CH −</button><button class="k" id="up" aria-label="Channel up">CH +</button><button class="k" id="vd" aria-label="Volume down">VOL −</button><button class="k" id="vu" aria-label="Volume up">VOL +</button><button class="k" id="bigb" aria-pressed="false">Bigger</button><button class="k" id="fsb" aria-pressed="false">Full screen</button><button class="k" id="pow">Power</button></div></div>
 <aside class="rack" id="rack" aria-label="Video tapes for this show"><div class="ri"><div class="rh" id="rh"></div><div class="rt" id="rt"></div></div></aside></div>
-<div class="stand"><div class="deck"><div class="pie" id="pie" role="img" aria-label="Time left"></div><div class="lcd"><b id="l1"></b><span id="l2" aria-live="polite"></span><span id="day" role="img"><span id="dayt"></span><i id="dayb" class="ub" hidden><s></s></i></span></div><div class="keys"><button class="k" id="gb" aria-expanded="false">Guide</button><button class="k" id="tb">Tapes</button><button class="k" id="gate">Grown-ups</button><button class="k" id="ccb" aria-pressed="false">Subtitles</button></div></div></div>
+<div id="lk" hidden><span id="lkt"></span><button id="ulk">Hold to unlock</button></div>
+<div class="stand"><div class="deck"><div class="pie" id="pie" role="img" aria-label="Time left"></div><div class="lcd"><b id="l1"></b><span id="l2" aria-live="polite"></span><span id="day" role="img"><span id="dayt"></span><i id="dayb" class="ub" hidden><s></s></i></span></div><div class="keys"><button class="k" id="gb" aria-expanded="false">Guide</button><button class="k" id="tb">Tapes</button><button class="k" id="gate">Grown-ups</button><button class="k" id="ccb" aria-pressed="false">Subtitles</button><button class="k" id="lkb">Child lock</button></div></div></div>
 </main></div>
 <style>
 .osd {
@@ -1500,6 +1502,8 @@ button:disabled {
 }
 .rem .brand,
 .rem .grow,
+.rem #fsb,
+.rem #lkb,
 .rem #bigb,
 .rem #gb,
 .rem #gx {
@@ -1571,6 +1575,139 @@ button:disabled {
 }
 .row[aria-current=true] em {
   color: inherit;
+}
+.full,
+.locked {
+  overscroll-behavior: none;
+}
+.full .shelf,
+.full .note,
+.locked .shelf,
+.locked .note,
+.full .rack,
+.locked .rack,
+.full .badge,
+.locked .badge,
+.locked .front,
+.locked .stand,
+.locked .guide,
+.full #bigb {
+  display: none !important;
+}
+.full .room,
+.locked .room {
+  background: #000;
+}
+.full .room {
+  min-height: 100dvh;
+}
+.full .set {
+  padding: 4px 10px 0;
+}
+body.full:not(.tvmode) .duo .tv {
+  --h:calc(100dvh - 172px);
+  width: min(100%, calc(max(var(--h), 150px)*var(--ar) + 36px));
+  padding: 8px 10px 0;
+  border-radius: 14px;
+  transition: none;
+}
+.full .tube {
+  padding: 8px;
+  border-radius: 14px;
+}
+.full .front {
+  padding: 7px 0 8px;
+}
+.full .stand {
+  padding-bottom: 6px;
+}
+@media (max-width: 1000px) {
+  body.full:not(.tvmode) .duo .tv {
+    --h:calc(100dvh - 236px);
+  }
+}
+@media (max-height: 560px) {
+  .full .stand {
+    display: none;
+  }
+  body.full:not(.tvmode) .duo .tv {
+    --h:calc(100dvh - 90px);
+  }
+  .full .front {
+    flex-wrap: nowrap;
+    padding: 5px 0;
+    gap: 6px;
+  }
+  .full .brand,
+  .full .grow {
+    display: none;
+  }
+  .full .front .k {
+    padding: 0 6px;
+    font-size: 13px;
+    flex: 1 1 auto;
+  }
+}
+body.locked:not(.tvmode) .set {
+  padding: 0;
+  justify-content: center;
+  min-height: 100dvh;
+}
+body.locked:not(.tvmode) .duo {
+  display: block;
+  width: auto;
+  align-self: stretch;
+}
+body.locked:not(.tvmode) .duo .tv {
+  width: min(100%, calc((100dvh - 60px)*var(--ar)));
+  margin: auto;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  transition: none;
+}
+.locked .tube {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+.locked .screen {
+  border-radius: 0;
+}
+#lk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 60px;
+  flex: none;
+  padding: 0 14px;
+  color: #b9bcc4;
+  font-weight: 700;
+}
+#ulk {
+  min-height: 46px;
+  padding: 0 18px;
+  border: 2px solid #6d7079;
+  border-radius: 8px;
+  background:
+    linear-gradient(
+      90deg,
+      #8a8d96 50%,
+      #1c1d20 50%) 100% 0/200% 100%;
+  color: #f1f1f3;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+#ulk.dn {
+  background-position: 0 0;
+  transition: background-position 1.2s linear;
 }
 .sheet {
   overflow: hidden;

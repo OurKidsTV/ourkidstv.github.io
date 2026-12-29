@@ -271,7 +271,7 @@
           $("screen").insertAdjacentHTML("beforeend", osd[m]());
         } else {
           kill();
-          $("screen").innerHTML = m ? osd[m]() : key === "z" ? sleepArt : key === "snow" ? '<div class="snow"></div>' : `<div class="off">${S.bud > 0 ? "Press Power to carry on" : "Press Power"}</div>`;
+          $("screen").innerHTML = m ? osd[m]() : key === "z" ? sleepArt : key === "snow" ? '<div class="snow"></div>' : `<div class="off">${S.lock ? "The TV is locked. A grown-up can unlock it below." : S.bud > 0 ? "Press Power to carry on" : "Press Power"}</div>`;
         }
         const fo = $("pin") || $("rc") || TV && $("screen").querySelector("button");
         if (fo) fo.focus({ preventScroll: true });
@@ -305,6 +305,10 @@
     $("pow").disabled = S.m === "asleep" || REM && !linked;
     $("gate").disabled = $("vu").disabled = $("vd").disabled = REM && !linked;
     $("pause").disabled = !on || !!view;
+    $("lkb").disabled = !on || !!view;
+    FD.body.classList.toggle("locked", !!S.lock && !TV && !REM);
+    $("lk").hidden = !S.lock || TV || REM;
+    $("lkt").textContent = $("l1").textContent;
     $("ccb").disabled = REM && !linked;
     $("ccb").setAttribute("aria-pressed", !!S.cc);
     $("pause").textContent = on && S.paused ? "Play" : "Pause";
@@ -476,7 +480,7 @@ ${hl ? `<table class="ht"><tbody>${D.slice().reverse().map((x) => `<tr><th scope
     const pick = (n, l, a, f) => `<label><span>${l}</span><select data-r="${n}">${a.map((v) => `<option value="${v}"${v === S[n] ? " selected" : ""}>${f(v)}</option>`).join("")}</select></label>`;
     const nh = (k) => L(k).filter((_, i) => can(k, i)).length, gn = K.reduce((s, k) => s + L(k).filter((e) => S.gone[kid(e)]).length, 0);
     const sw = (k, i, on, l) => `<label class="sw"><input type="checkbox" data-k="${k}" data-i="${i}"${on ? " checked" : ""}><span>${l}</span></label>`;
-    const h = `<header><h2>Define desired shows, limits and bedtime</h2><button class="k" id="px" data-p="x">Done</button></header>${PUB ? '<p><a target="_blank" rel="noopener" href="how-to.html">How to use the TV: buttons, memory, Home Screen and help</a></p>' : ""}
+    const h = `<header><h2>Define desired shows, limits and bedtime</h2><button class="k" id="px" data-p="x">Done</button></header>${PUB ? '<p><a target="_blank" rel="noopener" href="how-to.html">How to use the TV: buttons, child lock, memory and help</a></p>' : ""}
 ${usage2()}
 <section><h3>Limits</h3><div class="flds">${pick("lim", "Most TV in one day", LIM, (v) => v ? v < 60 ? v + " minutes" : v / 60 + (v === 60 ? " hour" : " hours") : "No limit")}${pick("bt", "Bedtime", [""].concat(BED), (v) => v ? T(v) : "Not set")}${S.bt ? pick("wk", "TV is back at", WAKE, T) : ""}</div>
 ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " checked" : ""}><span>Only calm shows (\u263E) in the last hour before bedtime</span></label><p>At bedtime the TV lets the story finish, for up to 10 minutes, and then falls asleep.</p>` : ""}</section>
@@ -824,7 +828,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
   /* three faces of one page: the ordinary page, the big TV, and the tablet remote */
   const REM = SITE && /[?&]remote\b/.test(Q), TV = SITE && !REM && (/[?&]tv\b/.test(Q) || /Tizen|Web0S|WebOS|SmartTV|SMART-TV|HbbTV|BRAVIA|GoogleTV|Android ?TV|VIDAA|CrKey|\bAFT/i.test(navigator.userAgent));
   let net = null, linked = false, splash = TV, errT = "", run1 = false, rq = 0, heard = 0, lost = 0;
-  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0, hist: {} };
+  let S = { m: "off", ch: 5, at: {}, bud: 0, tot: 0, fin: true, join: false, pin: "", vol: 70, paused: false, hide: {}, hid: {}, gone: {}, lim: 0, bt: "", wk: "06:00", calm: true, day: "", used: 0, xtra: 0, pass: 0, chk: 0, chkn: 0, mem: {}, seen: {}, lw: {}, fav: {}, fvt: {}, ages: [], own: [], ok: 0, rem: !PUB, cc: 0, hist: {}, lock: 0, lki: 0 };
   try {
     if (REM) throw 0;
     const v = JSON.parse(localStorage.getItem(KEY) || "null"), o = v ? null : JSON.parse(localStorage.getItem("kids-tv-1") || "null");
@@ -1173,6 +1177,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     wait: () => `<div class="osd"><h2>Almost there</h2><p>Press OK once on the TV's own remote to start it.</p></div>`,
     roff: () => `<div class="osd"><h2>The TV is off</h2><button class="go" data-a="pow">Turn on</button></div>`,
     now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
+    lock: () => `<div class="osd"><h2>Child lock</h2><p>All the buttons disappear, and only the story stays. To unlock, hold the button under the picture and type your code.</p><p>A website cannot lock the tablet itself. To keep a child from leaving the TV, also use the tablet's own lock. ${PUB ? '<a target="_blank" rel="noopener" href="how-to.html#lock">See how</a>' : ""}</p><div class="g"><button class="go" data-a="lockon">Lock now</button><button data-a="back">Not now</button></div></div>`,
     pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
     code: () => `<form class="osd"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><div class="g"><button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
     parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">Shows, daily limit and bedtime need the tablet remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the tablet remote" : "Switch on the tablet remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
@@ -1406,6 +1411,41 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       if (b) b.textContent = "Subtitles: " + (S.cc ? "on" : "off");
       tell("Subtitles " + (S.cc ? "on" : "off"));
     },
+    /* child lock: this page's buttons go away until the code is typed */
+    lock(y) {
+      if (TV || REM || S.m !== "on" || !S.pin) return;
+      if (!y && !S.lki) {
+        view = "lock";
+        errT = "";
+        return draw2();
+      }
+      S.lki = 1;
+      S.lock = 1;
+      S.paused = false;
+      view = "";
+      panel = guide = false;
+      save();
+      try {
+        history.pushState({ l: 1 }, "");
+      } catch (_) {
+      }
+      draw2();
+    },
+    unlock() {
+      if (!S.lock) return;
+      goal = "unlock";
+      errT = "";
+      view = "code";
+      clearTimeout(lkT);
+      lkT = setTimeout(() => {
+        if (S.lock && view === "code") {
+          view = "";
+          errT = "";
+          draw2();
+        }
+      }, 45e3);
+      draw2();
+    },
     gate() {
       if (PUB && !S.ok) {
         view = "agree";
@@ -1453,6 +1493,9 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       errT = "";
       if (goal === "ask") {
         S.m = "ask";
+        view = "";
+      } else if (goal === "unlock") {
+        S.lock = 0;
         view = "";
       } else {
         view = "parent";
@@ -1522,8 +1565,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       draw2();
     }
   };
+  let lkT = 0;
+  const lockOk = (c2, a) => c2 === "unlock" || c2 === "code" || c2 === "do" && (a === "play" || a === "back");
   const act = (c2, ...a) => {
-    if (!REM) return DO[c2](...a);
+    if (!REM) return S.lock && !lockOk(c2, a[0]) ? void 0 : DO[c2](...a);
     if (net) {
       net.send({ c: c2, a, n: lost, q: ++rq, id: net.id });
       buzz();
@@ -1554,6 +1599,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     if (d.a === "retry") return play2();
     if (d.a === "gate") return act("gate");
     if (d.a === "cc") return act("cc");
+    if (d.a === "lockon") {
+      full(true);
+      return act("lock", 1);
+    }
     if (d.a === "rules") {
       panel = true;
       act("stay");
@@ -1621,6 +1670,75 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     draw2();
   };
   $("tb").onclick = () => $("shelf").scrollIntoView({ behavior: "smooth" });
+  /* full screen without the browser's bars. Where a browser does not allow it (iPhone), the Home Screen icon does the same */
+  const FD = document, FE = () => FD.fullscreenElement || FD.webkitFullscreenElement, fsOk = !!(FD.fullscreenEnabled || FD.webkitFullscreenEnabled), app1 = () => navigator.standalone || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
+  const ask4 = () => {
+    try {
+      const e = FD.documentElement, q = (e.requestFullscreen || e.webkitRequestFullscreen).call(e, { navigationUI: "hide" });
+      q && q.catch && q.catch(() => {
+      });
+    } catch (_) {
+    }
+  };
+  /* the wide layout puts the display on one line, as Bigger does */
+  const wideF = () => {
+    const c2 = FD.body.classList;
+    c2.toggle("big", c2.contains("full") ? innerWidth > 1e3 : $("bigb").getAttribute("aria-pressed") === "true");
+  };
+  addEventListener("resize", wideF);
+  const full = (on) => {
+    const c2 = FD.body.classList;
+    c2.toggle("full", on);
+    wideF();
+    if (on) {
+      guide = false;
+      scrollTo(0, 0);
+      if (fsOk && !FE()) ask4();
+      else if (!fsOk && !app1() && !S.lock) tell("To hide the browser bar: Add to Home Screen");
+    } else if (FE()) try {
+      (FD.exitFullscreen || FD.webkitExitFullscreen).call(FD);
+    } catch (_) {
+    }
+    $("fsb").setAttribute("aria-pressed", on);
+    $("fsb").textContent = on ? "Exit full screen" : "Full screen";
+    draw2();
+  };
+  ["fullscreenchange", "webkitfullscreenchange"].forEach((n) => FD.addEventListener(n, () => {
+    if (!FE() && !S.lock) full(false);
+  }));
+  $("fsb").onclick = () => full(!FD.body.classList.contains("full"));
+  $("lkb").onclick = () => {
+    if (S.lki && S.m === "on") full(true);
+    act("lock");
+  };
+  /* unlocking needs a long press, so a quick tap by a child does not stop the story */
+  let hold1 = 0;
+  const ulk = $("ulk"), up1 = () => {
+    clearTimeout(hold1);
+    ulk.classList.remove("dn");
+  };
+  ulk.addEventListener("pointerdown", () => {
+    ulk.classList.add("dn");
+    clearTimeout(hold1);
+    hold1 = setTimeout(() => {
+      up1();
+      act("unlock");
+    }, 1200);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((n) => ulk.addEventListener(n, up1));
+  ulk.addEventListener("contextmenu", (e) => e.preventDefault());
+  ulk.onclick = (e) => {
+    if (e.detail === 0) act("unlock");
+  };
+  FD.addEventListener("click", (e) => {
+    if (S.lock && fsOk && !FE() && !e.target.closest("#ulk")) ask4();
+  });
+  addEventListener("popstate", () => {
+    if (S.lock) try {
+      history.pushState({ l: 1 }, "");
+    } catch (_) {
+    }
+  });
   $("gate").onclick = () => act("gate");
   $("ccb").onclick = () => act("cc");
   const favs = (b) => {

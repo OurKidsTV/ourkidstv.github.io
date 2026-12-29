@@ -70,6 +70,7 @@
             if (me !== run) return;
             const x = kid(ep());
             if ([100, 101, 150].includes(e.data) && !pend.includes(x)) pend.push(x);
+            if (e.data !== 153 && toShorts()) return;
             if (e.data === 153 || ++bad > 3) {
               pend = [];
               return say("This channel will not play here right now. Try another channel.");
@@ -853,6 +854,14 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }
     S.lay = 2;
   }
+  /* channel 9 got a new list on 29 December 2026, so an old place in it means nothing */
+  if (!S.g9) {
+    if (!REM) {
+      delete S.at[9];
+      if (S.lw) delete S.lw[9];
+    }
+    S.g9 = 1;
+  }
   /* shows that parents add themselves: kept on this device as channels 30 to 59 */
   const tidy = (o) => {
     if (!o || typeof o !== "object") return null;
@@ -1127,6 +1136,22 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       }
     } catch (e) {
     }
+  };
+  /* A studio can close its full episodes to a whole country but leave its shorts open. Two refusals in a row: go straight to the shorts,
+     and once one of them plays, take the closed episodes off the shelf (the next video check looks at them again). */
+  const short = (e) => /^Shorts Collection \d/.test(e[0]);
+  const toShorts = () => {
+    const l = L(), i = l.findIndex((e, n) => short(e) && can(S.ch, n));
+    if (i < 0 || short(ep()) || l.filter((e) => !short(e) && pend.includes(kid(e))).length < 2) return false;
+    l.forEach((e) => {
+      const x = kid(e);
+      if (!short(e) && !pend.includes(x)) pend.push(x);
+    });
+    A().i = i;
+    A().p = recall(S.ch, i);
+    bad = 0;
+    load();
+    return true;
   };
   const say = (t, retry) => {
     kill();

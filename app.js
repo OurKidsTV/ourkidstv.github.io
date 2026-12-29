@@ -835,6 +835,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     24: '<path d="M24 36q-7-5-16-3V18q9-2 16 3 7-5 16-3v15q-9-2-16 3z" fill="#fff"/><path d="M24 21v15" stroke="#3a66b0" stroke-width="2"/><path d="M12 15q12-13 24 0" fill="none" stroke="#ffd54a" stroke-width="3.5" stroke-linecap="round"/><path d="M16 16q8-8 16 0" fill="none" stroke="#ff9e80" stroke-width="3.5" stroke-linecap="round"/>',
     25: '<path d="M24 8a12 12 0 0 1 7 21.7c-1.5 1.2-2 2.3-2 4.3H19c0-2-.5-3.1-2-4.3A12 12 0 0 1 24 8z" fill="#ffe27a" stroke="#fff" stroke-width="2"/><path d="M20 37h8M21 41h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
     26: '<g fill="#fff4dc"><ellipse cx="24" cy="31" rx="10" ry="8"/><ellipse cx="11" cy="22" rx="4" ry="5.5"/><ellipse cx="19" cy="14" rx="4" ry="5.5"/><ellipse cx="29" cy="14" rx="4" ry="5.5"/><ellipse cx="37" cy="22" rx="4" ry="5.5"/></g>',
+    27: '<path d="M24 34c-1 3 2 4 0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M24 7c7.500 0 12.500 5.500 12.500 12.500S29 34 24 34 11.500 26.500 11.500 19.500 16.500 7 24 7z" fill="#e8543f"/><path d="M24 33l3 4h-6z" fill="#e8543f"/><path d="M17 18q1-6 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
     15: '<path d="M24 8L7 23h5v16h24V23h5z" fill="#fff4dc"/><path d="M18 39V29a6 6 0 0 1 12 0v10z" fill="#6d4024"/>'
   };
   const STAR = '<path d="M24 8l4.7 10.3 11.3 1.2-8.4 7.6 2.3 11.1L24 32.6l-9.9 5.6 2.3-11.1L8 19.5l11.3-1.2z" fill="#fff"/>';

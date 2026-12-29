@@ -9,7 +9,7 @@ A free 1990s-style TV for young children. It plays 900 gentle stories on 25 chan
 Open the website link on a computer, tablet or phone. A grown-up agrees to the terms, chooses a 4-digit code, and picks how long to watch.
 
 - **On a big TV:** open the same address in the TV's browser with `?tv` at the end. Choose "Use a phone as the remote" there and scan the square code. Step by step: `how-to.html`.
-- **Choose shows, a daily limit, bedtime and ages:** Grown-ups → Define desired shows, limits and bedtime.
+- **Choose shows, a daily limit, bedtime and ages:** Grown-ups settings → Define desired shows, limits and bedtime.
 - **Add a show:** on the same page, choose Add a show and paste a YouTube link or playlist. Use Copy to share to send your show to another family. The full guide is in `add-a-show.html`.
 - **Subtitles:** the Subtitles button turns YouTube's English subtitles on or off. Many are automatic, so small mistakes happen, and some videos have none.
 - **New here?** Read `how-to.html`: buttons, limits, what the TV remembers, Home Screen and help.

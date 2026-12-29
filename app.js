@@ -215,7 +215,7 @@
     else draw2();
     if (!TV) $("screen").scrollIntoView({ block: "center", behavior: "smooth" });
   }, rack2 = function(on, ok) {
-    if (REM) return;
+    if (REM || TV) return;
     const h = C[S.ch], cur2 = nx(), live = on && !S.paused;
     const x = [S.ok, S.ch, cur2, on, S.paused, S.m, ok, S.fav[S.ch], h.e.map((e) => S.fvt[kid(e)] ? 1 : 0).join("")].join("|");
     if (x === ck) return;
@@ -254,7 +254,7 @@
       }
     }
     const stop = S.m === "ask" && allow() < 300;
-    const key = REM ? !code ? "key" : !linked ? "find" : splash ? "wait" : view ? view + S.m + (S.bud > 0) + (allow() < 1800) : S.m === "off" ? "roff" : S.m === "asleep" ? "z" : S.m === "ask" ? stop ? "stop" : "ask" + allowSig() : S.paused ? "pause" + S.ch + "." + A().i : "now" + S.ch + "." + A().i : splash ? "start" : view ? view + S.m + (allow() < 1800) : S.m === "off" ? (TV ? "pair" : "off") + (S.bud > 0) : S.m === "asleep" ? "z" : S.m === "ask" ? stop ? "stop" : "ask" + allowSig() : S.paused || drawer ? "pause" : snow ? "snow" : "tv" + S.ch;
+    const key = REM ? !code ? "key" : !linked ? "find" : splash ? "wait" : view ? view + S.m + (S.bud > 0) + (allow() < 1800) : S.m === "off" ? "roff" : S.m === "asleep" ? "z" : S.m === "ask" ? stop ? "stop" : "ask" + allowSig() : S.paused ? "pause" + S.ch + "." + A().i : "now" + S.ch + "." + A().i : splash ? "start" : view ? view + S.m + (allow() < 1800) : S.m === "off" ? (TV ? "pair" + noFS() : "off") + (S.bud > 0) : S.m === "asleep" ? "z" : S.m === "ask" ? stop ? "stop" : "ask" + allowSig() : S.paused || drawer ? "pause" + (TV && noFS()) : snow ? "snow" : "tv" + S.ch;
     if (key !== shown) {
       shown = key;
       const m = (/^(ask|stop|pause|start|pair|key|find|wait|roff|now)/.exec(key) || [view && key !== "z" ? view : ""])[0];
@@ -340,6 +340,7 @@
       sk = t;
       const h = C[S.ch];
       $("st").textContent = h.n + " tapes";
+      $("tfn").textContent = h.n + " tapes";
       {
         const g = good(S.ch), n = h.e.filter((e2, i) => ok[i] !== "x" && S.fvt[kid(e2)]).length;
         if (!n) onlyF = false;
@@ -773,10 +774,10 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     })().catch(() => {
     });
   }, fit2 = function() {
-    const w = innerWidth, h = innerHeight, f = Math.max(48, h * 0.088), p = h * 0.022, a = C[S.ch].wide ? 16 / 9 : 4 / 3, sw = Math.floor(Math.min(w - p * 6 - h * 0.35, (h * 0.892 - f - p * 3) * a)), x = $("screen").style;
+    const w = innerWidth, h = innerHeight, f = Math.max(44, h * 0.07), a = C[S.ch].wide ? 16 / 9 : 4 / 3, sw = Math.floor(Math.min(w - h * 0.06, (h * 0.932 - f) * a)), x = $("screen").style;
     x.width = sw + "px";
     x.height = Math.floor(sw / a) + "px";
-    document.querySelector(".tv").style.width = Math.ceil(sw + h * 0.056) + "px";
+    document.querySelector(".tv").style.width = Math.ceil(sw + h * 0.04) + "px";
     document.documentElement.style.fontSize = h / 45 + "px";
   };
   var play = play2, meter = meter2, ended = ended2, bed = bed2, left = left2, start = start2, tune = tune2, tape = tape2, rack = rack2, spot = spot2, draw = draw2, head = head2, playlist = playlist2, saveOwn = saveOwn2, usage = usage2, rules = rules2, check = check2, qr = qr2, link = link2, fit = fit2;
@@ -1173,7 +1174,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     ask: () => `<div class="osd"><h2>How long shall we watch?</h2><div class="g"><button data-s="1"${okS(1) ? "" : " disabled"}>1 story</button><button data-s="2"${okS(2) ? "" : " disabled"}>2 stories</button><button data-t="15">${Math.min(15, Math.floor(allow() / 60))} minutes</button><button data-t="30"${allow() > 960 ? "" : " disabled"}>${allow() > 960 ? Math.min(30, Math.floor(allow() / 60)) : 30} minutes</button><label class="w"><input type="checkbox" id="fin"${S.fin ? " checked" : ""}>With minutes, let the last story finish</label></div></div>`,
     stop: () => `<div class="osd"><h2>${toBed() < 300 ? "It is bedtime" : "That is all for today"}</h2><p>${toBed() < 300 ? "The TV will be back in the morning." : "More stories tomorrow."}</p><button data-a="gate">Grown-ups</button></div>`,
     start: () => `<div class="osd"><h2>Welcome</h2><p>Press OK to start the TV</p><button class="go" data-a="go">Start</button></div>`,
-    pair: () => PUB && !S.rem ? `<div class="osd"><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><button class="go" data-a="pow">Turn on</button><button data-a="remote">Use a phone as the remote</button><button data-a="gate">Grown-ups</button></div>` : `<div class="osd pair"><div class="qr">${qr2()}</div><div><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><p>Scan this with the camera of a phone or tablet. It becomes the remote.</p><p>Or open<br><b>${esc(location.host + location.pathname.replace(/index\.html$|\/$/, ""))}/?remote</b><br>and type <b>${nice(code)}</b></p><button data-a="pow">Turn on here</button></div></div>`,
+    pair: () => PUB && !S.rem ? `<div class="osd"><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><button class="go" data-a="pow">Turn on</button><button data-a="remote">Use a phone as the remote</button>${noFS() ? '<button data-a="fs">Full screen</button>' : ""}<button data-a="gate">Grown-ups</button></div>` : `<div class="osd pair"><div class="qr">${qr2()}</div><div><h2>${S.bud > 0 ? "Paused for now" : "Ready to watch"}</h2><p>Scan this with the camera of a phone or tablet. It becomes the remote.</p><p>Or open<br><b>${esc(location.host + location.pathname.replace(/index\.html$|\/$/, ""))}/?remote</b><br>and type <b>${nice(code)}</b></p><button data-a="pow">Turn on here</button>${noFS() ? ' <button data-a="fs">Full screen</button>' : ""}</div></div>`,
     key: () => `<form class="osd"><h2>Connect to the TV</h2><p>Type the code shown on the TV screen.</p><input class="f txt" id="rc" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="TV code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p><button class="go">Connect</button></form>`,
     agree: () => `<div class="osd"><h2>Grown-ups first</h2><p>This free app plays shows from YouTube for children. It has no accounts or ads of its own, and remembers settings only on this device.</p><p class="warn"><b>About ads:</b> YouTube may show ads before or during a story, and they are not always made for children. We cannot block or choose them. Stay close when a story starts, and press Skip when it appears.</p><p>By choosing Agree, you accept the <a target="_blank" rel="noopener" href="terms.html">terms and privacy page</a> and the <a target="_blank" rel="noopener" href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.${TV ? "" : ' New here? See <a target="_blank" rel="noopener" href="how-to.html">how to use the TV</a>.'}</p><div class="g"><button class="go" data-a="agree">Agree</button><button data-a="back">Not now</button></div></div>`,
     find: () => `<div class="osd"><h2>Looking for the TV</h2><p>Open the TV page on the TV. This connects by itself.</p>${PUB ? "<p>On the TV, first choose \u201CUse a phone as the remote\u201D.</p>" : ""}<button data-a="newcode">Type a different code</button></div>`,
@@ -1182,7 +1183,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
     lock: () => `<div class="osd"><h2>Child lock</h2><p>All the buttons disappear. If the child leaves the TV, the story stops and waits.</p><p class="warn">${DEV === "ios" ? `<b>To keep the child in the TV:</b> after locking, press the ${/iPhone|iPod/.test(navigator.userAgent) ? "iPhone\u2019s side" : "iPad\u2019s top"} button (or Home button) 3 times and tap Start.` : DEV === "android" ? "<b>To keep the child in the TV:</b> after locking, open the recent apps, tap the icon above this page and choose Pin." : "<b>On a computer,</b> a child can still close the full screen. On a tablet, its own lock can prevent that."}${PUB ? ` <a target="_blank" rel="noopener" href="how-to.html#lock">${DEV ? "First time? Set it up here" : "See how"}</a>` : ""}</p><div class="g"><button class="go" data-a="lockon">Lock now</button><button data-a="back">Not now</button></div></div>`,
     away: () => `<div class="osd"><h2>The story is waiting</h2><button class="go" data-a="cont">Back to the story</button></div>`,
-    pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
+    pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `${noFS() ? '<button data-a="fs">Full screen</button>' : ""}<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups</button>` : ""}</div>`,
     code: () => `<form class="osd${TV ? "" : " cd"}${S.pin ? "" : " see"}"><h2>${S.pin ? "Grown-ups: enter your code" : "Grown-ups: choose a 4-digit code"}</h2>${S.pin ? "" : "<p>You will need it to wake the TV or add time.</p>"}<input class="f" id="pin" inputmode="${TV ? "numeric" : "none"}" maxlength="4" autocomplete="off" aria-label="4-digit code" aria-describedby="err"><p class="err" id="err" aria-live="polite"></p>${pad()}<div class="g${TV ? "" : " g3"}">${TV ? "" : '<button type="button" data-n="x" aria-label="Delete the last number">Delete</button>'}<button class="go">OK</button><button type="button" data-a="back">Cancel</button></div></form>`,
     parent: () => `<div class="osd"><h2>Parent menu</h2><div class="use"><p>Total TV time today: ${useT()}</p>${cap() && !TV ? `<i class="ub${share() >= 80 ? " near" : ""}"><s style="width:${share()}%"></s></i>` : ""}</div><div class="g">${TV ? (PUB && !S.rem ? '<p class="w">For shows, daily limit and bedtime, use a phone or tablet as the remote.</p>' : '<p class="w">Shows, daily limit and bedtime: use the phone or tablet.</p>') + (PUB ? `<button class="w" data-a="rem">${S.rem ? "Switch off the phone remote" : "Use a phone as the remote"}</button>` : "") : '<button class="go w" data-a="rules">Define desired shows, limits and bedtime</button>'}${S.m !== "on" && allow() < 1800 ? '<button class="w" data-a="x30">Allow 30 more minutes</button>' : S.m === "asleep" ? '<button class="go w" data-a="wake">Wake the TV</button>' : S.bud > 0 ? '<button data-a="s1">Add 1 story</button><button data-a="m15">Add 15 minutes</button><button data-a="new">Choose a new time</button><button data-a="bed">Go to sleep now</button>' : ""}<label><input type="radio" name="jo" value=""${S.join ? "" : " checked"}>Start stories at the beginning</label><label><input type="radio" name="jo" value="1"${S.join ? " checked" : ""}>Join in progress</label>${TV ? "" : `<p class="w"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${ep()[2]}">Open this story on YouTube</a></p>`}<button class="go w" data-a="back">Done</button></div></div>`
   };
@@ -1612,14 +1613,11 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     if (d.t) return act("begin", "m", +d.t);
     if (d.a === "go") {
       splash = false;
-      try {
-        const f = document.documentElement.requestFullscreen;
-        f && f.call(document.documentElement).catch(() => {
-        });
-      } catch (_) {
-      }
+      if (fsOk) ask4();
+      setTimeout(tvBar, 1500);
       return draw2();
     }
+    if (d.a === "fs") return ask4();
     if (d.a === "retry") return play2();
     if (d.a === "gate") return act("gate");
     if (d.a === "remote") return act("remote");
@@ -1716,7 +1714,35 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     guide = false;
     draw2();
   };
-  $("tb").onclick = () => $("shelf").scrollIntoView({ behavior: "smooth" });
+  $("tb").onclick = () => {
+    fold("t", false);
+    $("shelf").scrollIntoView({ behavior: "smooth" });
+  };
+  /* on the remote the two long lists fold away. A phone starts with both closed, and choosing something closes them again */
+  const thin = matchMedia("(max-width:719px)"), fold = (k, shut) => {
+    if (!REM) return;
+    document.body.classList.toggle(k + "shut", shut);
+    $(k + "f").setAttribute("aria-expanded", !shut);
+  }, picked = () => {
+    if (REM && thin.matches) {
+      fold("g", true);
+      fold("t", true);
+      scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+  ["g", "t"].forEach((k) => {
+    $(k + "f").onclick = () => {
+      const o = document.body.classList.contains(k + "shut");
+      if (thin.matches && o) fold(k === "g" ? "t" : "g", true);
+      fold(k, !o);
+      if (o) $(k + "f").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    fold(k, thin.matches);
+  });
+  thin.onchange = () => {
+    fold("g", thin.matches);
+    fold("t", thin.matches);
+  };
   /* full screen without the browser's bars. Where a browser does not allow it (iPhone), the Home Screen icon does the same */
   const FD = document, FE = () => FD.fullscreenElement || FD.webkitFullscreenElement, fsOk = !!(FD.fullscreenEnabled || FD.webkitFullscreenEnabled), app1 = () => navigator.standalone || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches;
   const ask4 = () => {
@@ -1757,11 +1783,21 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     draw2();
   };
   ["fullscreenchange", "webkitfullscreenchange"].forEach((n) => FD.addEventListener(n, () => {
+    if (TV) return tvBar();
     if (FE()) return;
     if (S.lock) away();
     else full(false);
   }));
-  $("fsb").onclick = () => full(!FD.body.classList.contains("full"));
+  /* a TV: when its browser bar is back, a button in the frame and the OK key take the whole screen again */
+  let okFS = 0;
+  const noFS = () => TV && fsOk && !FE() && !splash, tvBar = () => {
+    okFS = 0;
+    FD.body.classList.toggle("nofs", noFS());
+    if (noFS() && S.m === "on") tell("Full screen: OK on the TV remote");
+    fit2();
+    draw2();
+  };
+  $("fsb").onclick = () => TV ? ask4() : full(!FD.body.classList.contains("full"));
   const look = () => {
     if (!TV) $("screen").scrollIntoView({ block: "nearest" });
   };
@@ -1847,13 +1883,15 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     if (!wide.matches) guide = false;
     act("tune", +b.dataset.k);
     draw2();
+    picked();
   };
   $("tapes").onclick = (e) => {
     const b = e.target.closest("button");
     if (b && b.dataset.f) return favs(b);
     if (b) {
       act("tape", +b.dataset.i, S.ch, b.dataset.c === "re");
-      if (REM) scrollTo({ top: 0, behavior: "smooth" });
+      if (REM && !thin.matches) scrollTo({ top: 0, behavior: "smooth" });
+      picked();
     }
   };
   if ($("skip")) $("skip").onclick = () => {
@@ -2138,6 +2176,7 @@ Picture: ${o.wide ? "wide" : "square"}
   if (TV) {
     document.body.classList.add("tvmode");
     const f = document.querySelector(".front");
+    f.insertBefore($("badge"), f.firstChild);
     f.appendChild($("pie"));
     f.appendChild(document.querySelector(".lcd"));
     addEventListener("resize", fit2);
@@ -2154,7 +2193,10 @@ Picture: ${o.wide ? "wide" : "square"}
       }
       if (k === "Enter" || c2 === 13) {
         e.preventDefault();
-        if (S.m === "asleep") DO.gate();
+        if (noFS() && !okFS) {
+          okFS = 1;
+          ask4();
+        } else if (S.m === "asleep") DO.gate();
         else DO.pause();
       } else if (c2 === 38 || c2 === 40) {
         e.preventDefault();

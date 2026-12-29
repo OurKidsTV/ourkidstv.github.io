@@ -990,7 +990,7 @@ button:disabled {
   border-color: #fff;
 }
 </style>
-<aside class="guide" id="guide" aria-label="Channel guide"><header><h2>Channel guide</h2><time id="clk"></time><button id="gx" aria-label="Close guide">✕</button></header><div id="rows"></div></aside>
+<aside class="guide" id="guide" aria-label="Channel guide"><button class="fold" id="gf" aria-controls="rows"><span>Channel guide</span></button><header><h2>Channel guide</h2><time id="clk"></time><button id="gx" aria-label="Close guide">✕</button></header><div id="rows"></div></aside>
 <main class="set">
 <div class="duo"><div class="tv"><div class="badge" id="badge" role="img"></div><div class="tube"><div class="screen" id="screen"></div></div>
 <div class="front"><span class="brand">Playtron</span><span class="led" id="num" aria-label="Channel">--</span><span class="grow"></span>
@@ -1419,27 +1419,31 @@ button:disabled {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 6vh;
-  border-top-width: 1.4vh;
+  height: 3vh;
+  border-top-width: 1vh;
   flex: none;
 }
 .tvmode .badge {
-  left: -3.9vh;
-  top: -3.9vh;
-  width: 7.8vh;
-  height: 7.8vh;
-  border-width: .5vh;
+  position: static;
+  flex: none;
+  width: 5.6vh;
+  height: 5.6vh;
+  border-width: .4vh;
+  box-shadow: none;
+}
+.tvmode .rack {
+  display: none;
 }
 .tvmode .tv {
   width: auto;
-  padding: 1.6vh 1.8vh 0;
-  border-radius: 2.4vh;
+  padding: 1vh 1.2vh 0;
+  border-radius: 2vh 2vh 1vh 1vh;
   transition: none;
   flex: none;
 }
 .tvmode .tube {
-  padding: 1vh;
-  border-radius: 2vh;
+  padding: .8vh;
+  border-radius: 1.4vh;
 }
 .tvmode .screen {
   aspect-ratio: auto;
@@ -1454,9 +1458,18 @@ button:disabled {
 .tvmode .screen.menu > * {
   height: 100%;
 }
+.tvmode.nofs .front #fsb {
+  display: block !important;
+  order: 9;
+  min-height: 0;
+  height: 5.4vh;
+  font-size: 2.4vh;
+  padding: 0 1.6vh;
+  margin-right: 0;
+}
 .tvmode .front {
-  height: 8.4vh;
-  min-height: 48px;
+  height: 7vh;
+  min-height: 44px;
   padding: 0 1vh;
   flex-wrap: nowrap;
 }
@@ -1468,17 +1481,17 @@ button:disabled {
   font-size: 2.4vh;
 }
 .tvmode .led {
-  font-size: 5.4vh;
+  font-size: 4.6vh;
 }
 .tvmode .pie {
-  width: 6vh;
-  height: 6vh;
+  width: 5.2vh;
+  height: 5.2vh;
 }
 .tvmode .lcd {
   flex: 1 1 0;
   min-height: 0;
-  font-size: 3.2vh;
-  padding: .6vh 1.6vh;
+  font-size: 3vh;
+  padding: .3vh 1.6vh;
   display: block;
   white-space: nowrap;
   overflow: hidden;
@@ -1488,7 +1501,7 @@ button:disabled {
   display: none;
 }
 .tvmode .lcd b {
-  font-size: 3.6vh;
+  font-size: 3.4vh;
   margin-right: 2vh;
 }
 .tvmode .osd {
@@ -1606,17 +1619,112 @@ button:disabled {
     width: 100%;
     border-right: 0;
   }
-  .rem .rows2,
-  .rem #rows {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .rem .screen,
+  .rem .screen > * {
+    min-height: 176px !important;
   }
-  .rem #rows .fl {
-    grid-column: 1/-1;
+  .rem #tb {
+    display: none;
+  }
+  .rem #gf {
+    display: flex;
+  }
+  .rem .guide header {
+    display: none;
+  }
+  .gshut #rows {
+    display: none;
+  }
+  .rem .guide {
+    overflow: visible;
+  }
+  .rem .row {
+    min-height: 60px;
+    grid-template-columns: 50px 46px minmax(0, 1fr);
+  }
+  .rem .row b {
+    font-size: 17px;
+  }
+  .rem .row small {
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .rem .st {
+    width: 54px;
   }
   .rem .room {
     display: flex;
     flex-direction: column-reverse;
+  }
+}
+.fold {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: 3px solid #0004;
+  background: #c3281f;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: start;
+}
+.fold span {
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.fold::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: -6px 6px 0 0;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+.fold[aria-expanded=true]::after {
+  transform: rotate(225deg);
+  margin-top: 6px;
+}
+.rem #tf {
+  display: flex;
+  background: var(--wood2);
+  border-radius: 6px;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.rem .shelf #st,
+.rem .shelf #sp {
+  display: none;
+}
+.rem .shelf > div {
+  padding-top: 22px;
+}
+.tshut .shelf > div {
+  display: none;
+}
+.rem.tshut .shelf {
+  padding-bottom: 24px;
+}
+@media (max-width: 719px) {
+  .rem .shelf {
+    padding: 0 0 1px;
+    border-top: 0;
+  }
+  .rem #tf {
+    border-radius: 0;
+  }
+  .rem .shelf > div {
+    padding: 18px 14px 30px;
+  }
+  .rem.tshut .shelf {
+    padding-bottom: 0;
   }
 }
 .row em {
@@ -2207,7 +2315,7 @@ body.locked:not(.tvmode) .duo .tv {
 }
 </style>
 <div id="panel" role="dialog" aria-modal="true" aria-label="Shows, limits and bedtime" hidden></div>
-<section class="shelf" id="shelf"><div><h2 id="st"></h2><p id="sp"></p><div id="sm"></div><div id="tapes"></div></div></section>
+<section class="shelf" id="shelf"><button class="fold" id="tf" aria-controls="tapes"><span id="tfn">Tapes</span></button><div><h2 id="st"></h2><p id="sp"></p><div id="sm"></div><div id="tapes"></div></div></section>
 <section class="note"><h2>For grown-ups</h2><p>A free TV for young children. Stories play from official or studio-linked YouTube channels in YouTube's own player, so its logo and titles can still appear. <b>YouTube may also show ads, and they are not always made for children.</b> We cannot block or choose them, so stay close when a story starts and press Skip when it appears. If a video does not start by itself, press play on it.</p>
 <p><b>Unofficial project.</b> It is not connected to or approved by the shows, their studios or YouTube. All shows, names and characters belong to their owners.</p>
 <p>To watch on a big TV, open <a href="?tv">the TV page</a> there. Your phone or tablet can be the remote: <a href="how-to.html#tv">see how</a>.</p>

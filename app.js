@@ -353,6 +353,8 @@
       sk = t;
       const h = C[S.ch];
       $("st").textContent = h.n + " tapes";
+      $("ds").hidden = !h.d;
+      $("ds").innerHTML = h.d ? `<p>${esc(h.d[0])}</p>${h.d[1] ? `<p><b>Good for young viewers:</b> ${esc(h.d[1])}</p>` : ""}` : "";
       $("tfn").textContent = h.n + " tapes";
       {
         const g = good(S.ch), n = h.e.filter((e2, i) => ok[i] !== "x" && S.fvt[kid(e2)]).length;
@@ -805,7 +807,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
   const secs = (v) => typeof v === "number" ? v : String(v).split(":").reduce((a, x) => a * 60 + (+x || 0), 0);
   if (PUB) for (const k in C) {
     const h = C[k], e = (h.episodes || []).filter((e2) => Array.isArray(e2) && /^[\w-]{11}$/.test(e2[2])).map((e2) => e2.length > 3 ? [e2[0], secs(e2[1]), e2[2], 0, secs(e2[3])] : [e2[0], secs(e2[1]) || 1500, e2[2]]);
-    if (e.length) C[k] = { n: h.name || "Channel " + k, c: h.color || "#5a6b7a", a: h.ages || [3, 6], calm: h.calm ? 1 : 0, wide: h.picture === "square" ? 0 : 1, e };
+    if (e.length) C[k] = { n: h.name || "Channel " + k, c: h.color || "#5a6b7a", a: h.ages || [3, 6], calm: h.calm ? 1 : 0, wide: h.picture === "square" ? 0 : 1, d: h.about ? [h.about, h.goodFor || ""] : 0, e };
     else delete C[k];
   }
   const K = Object.keys(C).map(Number), many = (n, f) => Array.from({ length: n }, (_, k) => f(k)).join("");

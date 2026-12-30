@@ -7,6 +7,8 @@
      calm      true for extra gentle shows, which are kept for the hour before bedtime
      picture   "wide" for new shows, "square" for older ones
      color     the colour of its tapes and icon
+     about     one or two sentences about the show (optional)
+     goodFor   what it offers young viewers (optional)
      episodes  one line each: ["Title", "length", "YouTube code"]
                The code is the 11 characters after "watch?v=" in the video's address.
                A 4th value is allowed: the time to start from, for a story inside a longer video.
@@ -22,6 +24,8 @@ window.SHOWS = {
     calm: false,
     picture: "square",
     color: "#d9822b",
+    about: "Olie is a round little robot boy who lives with his family on a round planet, where even the furniture is alive.",
+    goodFor: "Loving family life, being kind to a little sister, and simple shapes and rhymes.",
     episodes: [
       ["Little Sister, Big Brother / Through Trick and Thin / Bedlam", "24:02", "kaeb0LLEGus"],
       ["Cinnamon Toast / I Find Rock / Tooth on the Loose", "24:02", "maCPpLRw5NE"],
@@ -62,6 +66,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#7a4e2d",
+    about: "Little Bear lives in the woods with his mother and father, and plays with Duck, Hen, Owl and Cat.",
+    goodFor: "Calm, quiet watching. Pretend play, close friendships and a safe, loving home.",
     episodes: [
       ["Little Bear Scares Everyone / The One That Got Away / Where Are Little Bear's Crayons", "24:14", "oKloxI8qJ-0"],
       ["Pillow Hill / Diva Hen / Father Bear's Little Helper", "24:13", "rtlG6LsSDMg"],
@@ -135,6 +141,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#c3281f",
+    about: "Emily Elizabeth's dog Clifford is as big as a house. With his dog friends he explores Birdwell Island, and sometimes his size gets him into trouble.",
+    goodFor: "Sharing, honesty, helping others and saying sorry when something goes wrong.",
     episodes: [
       ["Then Came Bob", "12:43", "uTOAAt7zRks"],
       ["He's a Wonderful Mr. Bleakman", "12:43", "WUh1jV5AF0w"],
@@ -175,6 +183,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#c99700",
+    about: "Ms. Frizzle's school bus can shrink, fly and dive, so her class goes on field trips into space, the sea and the human body.",
+    goodFor: "Real science in a story. It invites children to ask questions, make guesses and try things out.",
     episodes: [
       ["Gets Lost in Space", "24:55", "pLMtUsLwTk4"],
       ["For Lunch", "24:59", "rF4EiIIIIkw"],
@@ -237,6 +247,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2f7d4f",
+    about: "Arthur is an eight-year-old aardvark. The stories follow him, his little sister D.W. and his friends at home and at school.",
+    goodFor: "Everyday problems with friends, brothers and sisters, and school. It also shows reading and libraries as fun.",
     episodes: [
       ["It Came From Beyond", "13:43", "Tv8oqB5Vxfc"],
       ["Arthur Makes Waves", "13:12", "ywx7Wiy_s-U"],
@@ -277,6 +289,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#4d7a1f",
+    about: "Franklin is a young turtle who lives near a pond and goes to school with Bear, Beaver, Snail and other friends.",
+    goodFor: "Small worries that children know, such as trying something new, telling the truth and making up after a quarrel.",
     episodes: [
       ["Franklin Plays the Game / Franklin Wants a Pet", "22:58", "hRPKuckb98k"],
       ["Hurry Up, Franklin / Franklin's Bad Day", "22:58", "oclYAhUi3f4"],
@@ -363,6 +377,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#c98a12",
+    about: "Pooh, Piglet, Tigger, Rabbit and Eeyore play and solve funny problems together in the Hundred Acre Wood.",
+    goodFor: "Loyal friendship, imagination, and accepting friends who are each very different.",
     episodes: [
       ["Friend, in Deed / Donkey for a Day", "22:49", "rPE3AqcNNi4"],
       ["The Great Honey Pot Robbery", "22:50", "0TLz8bYh4mA"],
@@ -384,6 +400,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#b8860b",
+    about: "George is a little monkey who wants to know how everything works. His friend, the Man with the Yellow Hat, helps him find out.",
+    goodFor: "Curiosity and learning from mistakes, with early maths, science and building ideas.",
     episodes: [
       ["The All-Animal Recycled Band", "22:19", "wTXgwZwrsVI"],
       ["The Elephant Upstairs", "22:20", "htc0uGTS3Ks"],
@@ -499,6 +517,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#6b4aa0",
+    about: "Emmy and her little brother Max use a magic dragon scale to visit Dragon Land and play with their dragon friends.",
+    goodFor: "Facing fears, trying again and working together, one small challenge at a time.",
     episodes: [
       ["To Fly with Dragons / The Forest of Darkness", "26:57", "-nUpEq8DqLY"],
       ["A Tall Tale / Stormy Weather", "25:07", "UJbq6mj206I"],
@@ -519,6 +539,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#b5302b",
+    about: "Daniel is a shy four-year-old tiger. In each story he meets a feeling or a new situation, and a short song helps him through it.",
+    goodFor: "Naming feelings, waiting, sharing and calming down. The songs are easy to use at home too.",
     episodes: [
       ["Daniel Plays at Jodi's House", "12:16", "d1LxaWWgePY"],
       ["Jodi's First Day of School", "12:16", "m32_bNlxeh4"],
@@ -559,6 +581,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2b6cb8",
+    about: "Josh and his puppy Blue look for three paw-print clues, then sit down to work out what Blue wants.",
+    goodFor: "Taking part instead of only watching. Children look, remember, answer and solve a puzzle.",
     episodes: [
       ["Happy Birthday, Blue!", "22:49", "HDlO4JIDFtM"],
       ["Josh, Blue and Magenta", "22:12", "KPUxbKBU-do"],
@@ -583,6 +607,8 @@ window.SHOWS = {
     calm: true,
     picture: "wide",
     color: "#1f5f8a",
+    about: "Bear is a big, gentle bear who takes care of a house full of small animal friends, and sings with the moon at the end of the day.",
+    goodFor: "A warm and slow mood. Daily routines, being kind and talking about the day.",
     episodes: [
       ["Home Is Where the Bear Is", "24:00", "d0zt3IEC2SQ"],
       ["Water, Water Everywhere", "24:00", "nxVw7mJXzGk"]
@@ -595,6 +621,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2f7f6b",
+    about: "Buddy, a young T. rex adopted by a Pteranodon family, rides the Dinosaur Train to meet other dinosaurs.",
+    goodFor: "Real facts about dinosaurs and nature, thinking like a scientist, and a loving adoptive family.",
     episodes: [
       ["Valley of the Stygimolochs / Tiny Loves Fish", "28:13", "vEojxrUlfH8"],
       ["The Call of the Wild Corythosaurus / Triceratops for Lunch", "28:13", "82jAc0MS3Bk"],
@@ -631,6 +659,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#b8791a",
+    about: "Spot is a yellow puppy who plays with his parents and friends at home, on the farm and outdoors.",
+    goodFor: "A gentle first show. Simple words, clear pictures and everyday things a toddler knows.",
     episodes: [
       ["Spot Looks at Colours", "14:59", "K34IBSgEAAI"],
       ["Spot Looks at Shapes", "15:00", "DubiRJI93wo"],
@@ -647,6 +677,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#a83232",
+    about: "Mister Rogers welcomes the child into his home, visits people at work, and takes a trolley to the Neighborhood of Make-Believe.",
+    goodFor: "Calm, respectful talk about feelings, being yourself, and how things are made.",
     episodes: [
       ["Artwork in the Neighborhood", "28:20", "eWqizWg_63Y"],
       ["All About Music", "28:29", "hPhuKClqXvw"],
@@ -670,6 +702,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#3f7fbf",
+    about: "Peep the chick, Chirp the robin and Quack the duck explore the park around their pond.",
+    goodFor: "Early science and maths through play. Children learn to look closely, compare and wonder.",
     episodes: [
       ["Spring Thing", "10:45", "xvL4Rzip314"],
       ["Springy Thingy", "10:46", "uqKxDzPacfg"],
@@ -710,6 +744,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#c2557a",
+    about: "Max is a determined three-year-old bunny, and his big sister Ruby has plans of her own.",
+    goodFor: "Brothers and sisters getting along, problem solving, and very few words, so it is easy to follow.",
     episodes: [
       ["Ruby's Tea Party / Max Is It / Ruby's Science Project", "22:40", "aXpobDN3NKc"],
       ["Max's Work of Art / Max Meets Morris / Ruby's Scavenger Hunt", "22:39", "jE7iwQ1u2xQ"],
@@ -824,6 +860,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#3f7a4a",
+    about: "Babar the elephant grows up, becomes a wise king and tells his children stories about it.",
+    goodFor: "Responsibility, courage and fairness, told as calm family stories.",
     episodes: [
       ["A Charmed Life", "23:17", "tOtd_Zo_1UU"],
       ["The Scarlet Pachyderm", "22:18", "z2VFWFw1VIA"],
@@ -909,6 +947,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#6f7d2a",
+    about: "Corduroy is a small teddy bear who lives with Lisa in the big city, where everything is new to him.",
+    goodFor: "A tender friendship, city life with many kinds of neighbours, and learning by trying.",
     episodes: [
       ["Finder's Keepers / Between the Covers", "22:17", "4RtOTx-dP5E"],
       ["Flight of Fancy / 1 + 1 = 2", "22:17", "0uIWibJhmuQ"],
@@ -932,6 +972,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#8a5a9e",
+    about: "Miss Spider and Holley raise their own little spiders and three adopted bugs in one big family in Sunny Patch.",
+    goodFor: "Being good to all bugs, large or small. Adoption, differences and caring for nature.",
     episodes: [
       ["Sing It Sister / Ant-ics", "24:06", "UohT3IO4aFo"],
       ["Country Bugs / A Little Slow", "24:06", "cSnchiz2vjA"],
@@ -985,6 +1027,8 @@ window.SHOWS = {
     calm: true,
     picture: "wide",
     color: "#a3522e",
+    about: "Older hours of Sesame Street, with Big Bird, Ernie, Bert, Grover, Cookie Monster and the people of the street.",
+    goodFor: "Letters, numbers, songs and humour, with neighbours of many backgrounds who treat each other well.",
     episodes: [
       ["Big Bird Meets Mr. Snuffleupagus", "59:30", "2pkZ43FuC9s"],
       ["The Yak Ballet", "58:01", "J9sIlrdIp3M"],
@@ -1082,6 +1126,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#a5533a",
+    about: "Author and illustrator Tomie dePaola welcomes puppet friends to his home, and shares stories, drawing and crafts.",
+    goodFor: "A love of books and art, listening to a story, and a quiet and friendly grown-up.",
     episodes: [
       ["Tales Around The Table", "22:01", "ZoN58wm3qL4"],
       ["Where Do You Get Ideas?", "22:01", "nQe2uWGXTOs"],
@@ -1118,6 +1164,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#3a66b0",
+    about: "LeVar Burton introduces picture books, then visits real places and people that match the story.",
+    goodFor: "A love of reading. Children also share the books that they like.",
     episodes: [
       ["Libraries, Teamwork and Amazing Stories / Three classic shows", "79:12", "K9wNK_8QtYg"],
       ["Helping Desert Animals Find Water / Three classic shows", "74:41", "-Bpxe7DMz4A"],
@@ -1158,6 +1206,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#6a55b0",
+    about: "Sid is a curious boy who wakes up with a big question and looks for the answer with his friends at preschool.",
+    goodFor: "Asking why, measuring, comparing and testing ideas, with experiments that can be tried at home.",
     episodes: [
       ["Why Do Things Change?", "25:39", "2RxmYHJge_Y"],
       ["How Does Heat Change Things?", "25:39", "qbxokgNT7Yg"],
@@ -1191,6 +1241,8 @@ window.SHOWS = {
     calm: false,
     picture: "square",
     color: "#8c6d1f",
+    about: "Brothers Chris and Martin Kratt play with Zoboomafoo, a leaping, talking lemur, and meet real animals.",
+    goodFor: "Wonder and respect for animals, many real creatures to know by name, and a lot of moving and laughing.",
     episodes: [
       ["The Nose Knows", "26:35", "MX6Z_HQHDeI"],
       ["Eye Spy", "26:36", "hOX0qH57j6o"],
@@ -1247,6 +1299,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2f6fae",
+    about: "Bluey is a six-year-old puppy who turns everyday life into games with her sister Bingo and their parents.",
+    goodFor: "Imaginative play, taking turns, big feelings, and parents who join in the game.",
     episodes: [
       ["The Beach", "7:00", "MmuDI7lbJpk"],
       ["The Pool", "7:00", "YpI0jgqNJGc"],
@@ -1293,6 +1347,8 @@ window.SHOWS = {
     calm: true,
     picture: "square",
     color: "#c8652a",
+    about: "Kipper is a thoughtful puppy who spends his days with his friends Tiger, Pig and little Arnold.",
+    goodFor: "Simple, quiet stories about friendship, imagination and noticing small things.",
     episodes: [
       ["Kipper Gets a Visitor", "8:53", "OIktUIEbbHA"],
       ["Umbrella", "8:46", "1XRvFZTT8eU"],
@@ -1373,6 +1429,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2c7f9e",
+    about: "The Smurfs are small blue people who live in mushroom houses in the forest and stay a step ahead of the wizard Gargamel.",
+    goodFor: "Working together, and seeing that every person has something different to give.",
     episodes: [
       ["Could This Be Smurfy Paradise?", "22:45", "7gC0G6wPHgk"],
       ["Magic Flute Trap!", "22:49", "nCah2ApRcF0"],
@@ -1403,6 +1461,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#9c2f45",
+    about: "Zack and Ivy, a brother and sister, chase the clever thief Carmen Sandiego across the world to bring back stolen treasures.",
+    goodFor: "Geography, history and art, with clues to think about along the way.",
     episodes: [
       ["Dinosaur Delirium", "21:16", "1P15l8fAJYw"],
       ["The Stolen Smile", "21:17", "YSNPjOb4PE4"],
@@ -1438,6 +1498,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#4a7d3a",
+    about: "Huckle Cat, Lowly Worm and their neighbours live and work in Busytown, where there is always something going on.",
+    goodFor: "Different jobs and vehicles, helping neighbours, solving small problems and staying safe.",
     episodes: [
       ["The Best Birthday Present Ever", "24:11", "EDtLldWbAw0"],
       ["The Talking Bread", "24:11", "TJCg0bN7M_A"],
@@ -1477,6 +1539,8 @@ window.SHOWS = {
     calm: true,
     picture: "wide",
     color: "#c9452f",
+    about: "Maisy is a little mouse who paints, plays, bakes and takes a bath with her friends. A storyteller explains what happens.",
+    goodFor: "A first show for toddlers. Everyday routines, bright simple pictures and very few words.",
     episodes: [
       ["Rabbit", "20:06", "KQwghyCyMZQ"],
       ["Playground", "20:06", "QFrmYWi31nE"],
@@ -1520,6 +1584,8 @@ window.SHOWS = {
     calm: false,
     picture: "square",
     color: "#7a4fa0",
+    about: "Loonette the clown and her doll Molly live on a giant couch, where they read, stretch and play.",
+    goodFor: "Moving along with the clock stretch, tidying up in a ten-second race, pretend play and handling feelings.",
     episodes: [
       ["Pie in the Sky", "25:43", "NhaNvguYE6I"],
       ["Pinch to Grow an Inch", "25:43", "FRGsUqI6x54"],
@@ -1561,6 +1627,8 @@ window.SHOWS = {
     calm: false,
     picture: "wide",
     color: "#2b5fa5",
+    about: "Madeline is the smallest of twelve girls who live with Miss Clavel in an old house in Paris, and she is not afraid of much.",
+    goodFor: "Courage, kindness and friendship, with a taste of Paris, other places and a few French words.",
     episodes: [
       ["Madeline's Christmas", "23:15", "_2kQh3dZmk8"],
       ["The Bad Hat", "23:05", "D4TEB2K4sTY"],

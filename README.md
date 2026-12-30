@@ -1,6 +1,6 @@
 # OurKidsTV
 
-A free 1990s-style TV for young children. It plays 1264 gentle stories on 34 channels from official YouTube channels, and falls asleep when the time a grown-up chose is over.
+A free 1990s-style TV for young children. It plays 1253 gentle stories on 33 channels from official YouTube channels, and falls asleep when the time a grown-up chose is over.
 
 **Unofficial project.** Not connected to, or approved by, the shows, their studios or YouTube. All shows, names and characters belong to their owners.
 

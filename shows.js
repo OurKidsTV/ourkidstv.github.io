@@ -1470,27 +1470,6 @@ window.SHOWS = {
       ["The Best Birthday Party Ever", "22:21", "d_9AHuvJY4g"]
     ]
   },
-  62: {
-    name: "Life with Louie",
-    from: "https://www.youtube.com/@OfficialLouieAnderson",
-    ages: [7, 9],
-    calm: false,
-    picture: "wide",
-    color: "#5a5fa8",
-    episodes: [
-      ["Dad Gets Canned", "21:35", "YjS5C5HfnH8"],
-      ["Raindrops Keep Falling on My Bed", "21:32", "qawoJmr3R74"],
-      ["The Fourth Thursday in November", "21:34", "Sme-OffUViA"],
-      ["Lake Winnibigoshish", "21:27", "t6KvWZ-Ounk"],
-      ["A Fish Called Pepper", "21:32", "mcnqpgkgewE"],
-      ["Behind Every Good Coach", "21:33", "u6l38flEb6g"],
-      ["A Live Miracle in Cedar Knoll", "21:34", "uC2n3UY_g2g"],
-      ["Pains, Grains and Allergy Shots", "21:32", "sObyVoCr00I"],
-      ["A Christmas Surprise for Mrs. Stillman", "21:29", "FKHY2LLnJyE"],
-      ["Tracks of My Deers", "21:33", "ZhBa1BClm34"],
-      ["When Cedar Knoll Freezes Over", "21:33", "W8eRFH_UR9c"]
-    ]
-  },
   63: {
     name: "Maisy",
     from: "https://www.youtube.com/@MaisyMouse",

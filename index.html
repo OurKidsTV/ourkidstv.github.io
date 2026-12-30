@@ -2390,6 +2390,40 @@ body.locked:not(.tvmode) .duo .tv {
     line-height: 1.2;
   }
 }
+.manual {
+  background: var(--wood2);
+  color: #fff6e3;
+  text-align: center;
+  padding: 16px 16px 18px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.manual p {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.mb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: var(--yel);
+  color: #1d2340 !important;
+  font: 800 16px/1.25 Archivo, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #0007;
+}
+.mb:hover {
+  text-decoration: underline;
+}
+.tvmode .manual,
+.rem .manual,
+.full .manual,
+.locked .manual {
+  display: none;
+}
 .note a {
   color: inherit;
   font-weight: 700;
@@ -2407,7 +2441,7 @@ body.locked:not(.tvmode) .duo .tv {
 }
 </style>
 <div id="panel" role="dialog" aria-modal="true" aria-label="Shows, limits and bedtime" hidden></div>
-<section class="shelf" id="shelf"><button class="fold" id="tf" aria-controls="tapes"><span id="tfn">Tapes</span></button><div><div class="sh"><div><h2 id="st"></h2><p id="sp"></p><div id="sm"></div></div><div id="ds" hidden></div></div><div id="tapes"></div></div></section>
+<section class="manual" aria-label="User manual"><p>Have any questions? See our user manual down below <span aria-hidden="true">▼</span></p><a class="mb" target="_blank" rel="noopener" href="how-to.html">How to use the TV: buttons, child lock, memory and help</a></section><section class="shelf" id="shelf"><button class="fold" id="tf" aria-controls="tapes"><span id="tfn">Tapes</span></button><div><div class="sh"><div><h2 id="st"></h2><p id="sp"></p><div id="sm"></div></div><div id="ds" hidden></div></div><div id="tapes"></div></div></section>
 <section class="note"><h2>For grown-ups</h2><p>A free TV for young children. Stories play from official or studio-linked YouTube channels in YouTube's own player, so its logo and titles can still appear. <b>YouTube may also show ads, and they are not always made for children.</b> We cannot block or choose them, so stay close when a story starts and press Skip when it appears. If a video does not start by itself, press play on it.</p>
 <p><b>Unofficial project.</b> It is not connected to or approved by the shows, their studios or YouTube. All shows, names and characters belong to their owners.</p>
 <p>To watch on a big TV, open <a href="?tv">the TV page</a> there. Your phone or tablet can be the remote: <a href="how-to.html#tv">see how</a>.</p>
@@ -2417,4 +2451,4 @@ body.locked:not(.tvmode) .duo .tv {
 <script src="shows.js?v=94704301"></script>
 <script>if(!window.SHOWS)document.body.innerHTML='<p style="font:20px/1.5 sans-serif;max-width:60ch;margin:3em auto;padding:0 20px">The show list could not be read. If you have just changed shows.js, a comma or a quotation mark is probably missing.</p>'</script>
 <script src="qr.js?v=71e29494"></script>
-<script src="app.js?v=593afdbc"></script></body></html>
+<script src="app.js?v=fc897444"></script></body></html>

@@ -1454,7 +1454,7 @@ window.SHOWS = {
       ["Mystery Red Box", "22:44", "CfuLSOAW7Ak"]
     ]
   },
-  60: {
+  30: {
     name: "Where on Earth Is Carmen Sandiego?",
     from: "https://www.youtube.com/@CarmenSandiegoWildBrain",
     ages: [7, 9],
@@ -1491,7 +1491,7 @@ window.SHOWS = {
       ["The Labyrinth, Part 2", "20:56", "K83eKMMRb8c"]
     ]
   },
-  61: {
+  31: {
     name: "The Busy World of Richard Scarry",
     from: "https://www.youtube.com/@thebusyworldofrichardscarry",
     ages: [3, 7],
@@ -1532,7 +1532,7 @@ window.SHOWS = {
       ["The Best Birthday Party Ever", "22:21", "d_9AHuvJY4g"]
     ]
   },
-  63: {
+  32: {
     name: "Maisy",
     from: "https://www.youtube.com/@MaisyMouse",
     ages: [2, 4],
@@ -1577,7 +1577,7 @@ window.SHOWS = {
       ["Bedtime", "19:59", "aumU6VkPtqo"]
     ]
   },
-  64: {
+  33: {
     name: "The Big Comfy Couch",
     from: "https://www.youtube.com/@TheBigComfyCouch",
     ages: [3, 6],
@@ -1620,7 +1620,7 @@ window.SHOWS = {
       ["Sticks and Stones", "25:28", "ODTAzl38ItE"]
     ]
   },
-  65: {
+  34: {
     name: "Madeline",
     from: "https://www.youtube.com/@MadelineWildBrain",
     ages: [5, 8],

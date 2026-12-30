@@ -293,7 +293,7 @@
     if (net && TV) net.push(ownSig() + key + S.vol + S.cc + msg + errT + stg + S.join + A().i + S.lim + S.bt + S.wk + S.calm + S.chk + S.chkn + S.pass + JSON.stringify([S.hide, S.fav, S.ages, Object.keys(S.fvt), Object.keys(S.hid), Object.keys(S.gone).length, Object.keys(S.seen).length, S.at[S.ch].i, S.ch]));
     const l = on ? left2() : 0, sleepy = on && l <= 121;
     document.body.classList.toggle("sleepy", sleepy);
-    $("num").textContent = on || S.m === "ask" ? String(S.ch).padStart(2, "0") : "--";
+    $("num").textContent = on || S.m === "ask" ? String(no(S.ch)).padStart(2, "0") : "--";
     if ($("badge").dataset.k != S.ch) {
       $("badge").dataset.k = S.ch;
       $("badge").innerHTML = icon(S.ch);
@@ -301,7 +301,7 @@
     }
     $("pie").style.setProperty("--a", Math.min(360, l / 10) + "deg");
     $("l1").textContent = S.m === "asleep" ? "Shh... the TV is asleep" : on ? mmss(Math.ceil(l)) + " left" : S.m === "ask" ? stop ? "Time for a rest" : st1.startsWith("ask") ? "Choose how long" : "Choose a story" : REM && !linked ? "Remote" : S.bud > 0 ? "Time saved" : S.m === "off" ? allow() < 300 ? toBed() < 300 ? "It is bedtime" : "All done for today" : dayLeft() < 1e9 ? Math.floor(dayLeft() / 60) + " min left today" : "Good to see you" : "";
-    $("l2").textContent = now() < msgT ? msg : S.m === "asleep" ? now() < byeT ? "Your place is saved" : "Time to play, draw or go outside" : on ? (S.paused ? "Paused: " : l <= 61 ? "Almost time to stop: " : "Playing: ") + first(ep()[0]) : "Ch " + S.ch + ": " + C[S.ch].n;
+    $("l2").textContent = now() < msgT ? msg : S.m === "asleep" ? now() < byeT ? "Your place is saved" : "Time to play, draw or go outside" : on ? (S.paused ? "Paused: " : l <= 61 ? "Almost time to stop: " : "Playing: ") + first(ep()[0]) : "Ch " + no(S.ch) + ": " + C[S.ch].n;
     {
       const u = "TV today: " + useT(), n = $("day");
       n.hidden = REM && !linked;
@@ -338,7 +338,7 @@
     const fb = (f, l2) => `<button data-l="${f}" aria-pressed="${f ? filt.includes(f) : !filt}">${l2}</button>`, W = V.filter((k) => (!filt.includes("f") || S.fav[k]) && (!filt.includes("a") || best(k)) && (!filt.includes("c") || C[k].calm));
     /* unfinished stories from every channel, without the one that is on */
     const cr = rec(4).filter((x) => !(on && x[0] === S.ch && x[1] === A().i)).slice(0, 3), cw = cr.length ? `<h3 class="cwh">Continue watching</h3>${cr.map(([k, i, p]) => `<div class="rw cw"><button class="row" data-g="${k},${i}"${S.m === "asleep" ? " disabled" : ""}><i>\u25B6</i>${icon(k)}<span><b>${esc(first(L(k)[i][0]))}</b><small>${toGo(k, i, p)} \xB7 ${esc(C[k].n)}</small></span></button></div>`).join("")}<h3 class="cwh">All channels</h3>` : "";
-    const r = '<div class="fl">' + fb("", "All") + fb("f", "\u2605 Favorites") + (S.ages.length ? fb("a", "\u2713 Right age") : "") + fb("c", "\u263E Calm") + "</div>" + (W.length ? "" : `<p>${filt === "f" ? "Tap the star next to a show to make it a favorite." : "No show matches all of these. Tap one again to switch it off."}</p>`) + (filt ? "" : cw) + W.map((k) => `<div class="rw${best(k) ? " fit" : ""}" aria-current="${k === S.ch}"><button class="row" data-k="${k}" aria-current="${k === S.ch}"${S.m === "asleep" ? " disabled" : ""}><i>${k}</i>${icon(k)}<span><b>${esc(C[k].n)}${C[k].calm ? ' <em title="Extra calm show">\u263E</em>' : ""}</b><small><u class="ag">${best(k) ? "\u2713 " : ""}${span(k)}</u> ${on && k === S.ch ? "Now" : part(S.at[k].p, ep(0, k)) ? "Continue" : "Next"}: ${esc(first(ep(0, k)[0]))}</small></span></button>${star(k, -1, C[k].n)}</div>`).join("");
+    const r = '<div class="fl">' + fb("", "All") + fb("f", "\u2605 Favorites") + (S.ages.length ? fb("a", "\u2713 Right age") : "") + fb("c", "\u263E Calm") + "</div>" + (W.length ? "" : `<p>${filt === "f" ? "Tap the star next to a show to make it a favorite." : "No show matches all of these. Tap one again to switch it off."}</p>`) + (filt ? "" : cw) + W.map((k) => `<div class="rw${best(k) ? " fit" : ""}" aria-current="${k === S.ch}"><button class="row" data-k="${k}" aria-current="${k === S.ch}"${S.m === "asleep" ? " disabled" : ""}><i>${no(k)}</i>${icon(k)}<span><b>${esc(C[k].n)}${C[k].calm ? ' <em title="Extra calm show">\u263E</em>' : ""}</b><small><u class="ag">${best(k) ? "\u2713 " : ""}${span(k)}</u> ${on && k === S.ch ? "Now" : part(S.at[k].p, ep(0, k)) ? "Continue" : "Next"}: ${esc(first(ep(0, k)[0]))}</small></span></button>${star(k, -1, C[k].n)}</div>`).join("");
     if (r !== rk) {
       const f = document.activeElement, q = f && $("rows").contains(f) ? f.dataset.f !== void 0 ? `[data-f="${f.dataset.f}"]` : f.dataset.l !== void 0 ? `[data-l="${f.dataset.l}"]` : f.dataset.g ? `.row[data-g="${f.dataset.g}"]` : `.row[data-k="${f.dataset.k}"]` : "";
       $("rows").innerHTML = rk = r;
@@ -436,16 +436,16 @@
     }).catch(() => end("YouTube is not answering on this device."));
   }, saveOwn2 = function() {
     head2();
-    const { e, bad: bad2 } = lines($("ot").value), n = $("on").value.trim(), no = (x) => {
+    const { e, bad: bad2 } = lines($("ot").value), n = $("on").value.trim(), no2 = (x) => {
       $("oerr").textContent = x;
     };
     if (!n) {
       $("on").focus();
-      return no("Give the show a name.");
+      return no2("Give the show a name.");
     }
-    if (bad2.length) return no("This line has no YouTube link: " + bad2[0].slice(0, 80));
-    if (!e.length) return no("Add at least one YouTube link.");
-    if (e.length > 200) return no("A show can have up to 200 stories. This list has " + e.length + ".");
+    if (bad2.length) return no2("This line has no YouTube link: " + bad2[0].slice(0, 80));
+    if (!e.length) return no2("Add at least one YouTube link.");
+    if (e.length > 200) return no2("A show can have up to 200 stories. This list has " + e.length + ".");
     const o = { id: mk.id, n, a: [+$("oa").value, +$("ob").value], calm: $("ocalm").checked, wide: !$("osq").checked, e };
     mk = null;
     ok2 = "";
@@ -840,11 +840,11 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     27: '<path d="M24 34c-1 3 2 4 0 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M24 7c7.500 0 12.500 5.500 12.500 12.500S29 34 24 34 11.500 26.500 11.500 19.500 16.500 7 24 7z" fill="#e8543f"/><path d="M24 33l3 4h-6z" fill="#e8543f"/><path d="M17 18q1-6 6-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>',
     28: '<path d="M24 9v29a4 4 0 0 1-8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M7 25a17 15 0 0 1 34 0c-3-3-6-3-8.500 0-3-3-14-3-17 0-2.500-3-5.500-3-8.500 0z" fill="#ffd98a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
     29: '<path d="M24 7l12 15h-6l9 11H9l9-11h-6z" fill="#8fd08a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M24 33v8" stroke="#f3d9a4" stroke-width="5" stroke-linecap="round"/>',
-    60: '<circle cx="22" cy="22" r="13" fill="#a9d8f0" stroke="#fff" stroke-width="3"/><path d="M9 22h26M22 9c-7 8-7 18 0 26M22 9c7 8 7 18 0 26" fill="none" stroke="#fff" stroke-width="2"/><path d="M32 32l8 8" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>',
-    61: '<path d="M7 31V20h20v-7h7l7 9v9z" fill="#ffd98a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M31 16h3l4 6h-7z" fill="#6fb3d9"/><circle cx="15" cy="33" r="5" fill="#33475b" stroke="#fff" stroke-width="2"/><circle cx="33" cy="33" r="5" fill="#33475b" stroke="#fff" stroke-width="2"/>',
-    63: '<path d="M7 30L36 13a9 9 0 0 1 5 9v15H7z" fill="#ffd35c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M7 30h34" stroke="#e0a92a" stroke-width="2"/><circle cx="16" cy="34" r="2" fill="#e0a92a"/><circle cx="30" cy="24" r="3" fill="#e0a92a"/><circle cx="33" cy="34" r="1.800" fill="#e0a92a"/>',
-    64: '<circle cx="24" cy="12" r="6.500" fill="#ffd35c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="30" r="6.500" fill="#ef6a5a" stroke="#fff" stroke-width="2"/><circle cx="36" cy="30" r="6.500" fill="#7fd0a0" stroke="#fff" stroke-width="2"/><path d="M12 19q2-5 5-7M36 19q-2-5-5-7M19 38q5 3 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
-    65: '<path d="M24 6v6M22 12h4l2 12 8 17h-7q-5-9-10 0h-7l8-17z" fill="#ffe9b8" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 24h10M16.500 31h15" stroke="#2b5fa5" stroke-width="2"/>',
+    30: '<circle cx="22" cy="22" r="13" fill="#a9d8f0" stroke="#fff" stroke-width="3"/><path d="M9 22h26M22 9c-7 8-7 18 0 26M22 9c7 8 7 18 0 26" fill="none" stroke="#fff" stroke-width="2"/><path d="M32 32l8 8" stroke="#ffd98a" stroke-width="5" stroke-linecap="round"/>',
+    31: '<path d="M7 31V20h20v-7h7l7 9v9z" fill="#ffd98a" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M31 16h3l4 6h-7z" fill="#6fb3d9"/><circle cx="15" cy="33" r="5" fill="#33475b" stroke="#fff" stroke-width="2"/><circle cx="33" cy="33" r="5" fill="#33475b" stroke="#fff" stroke-width="2"/>',
+    32: '<path d="M7 30L36 13a9 9 0 0 1 5 9v15H7z" fill="#ffd35c" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M7 30h34" stroke="#e0a92a" stroke-width="2"/><circle cx="16" cy="34" r="2" fill="#e0a92a"/><circle cx="30" cy="24" r="3" fill="#e0a92a"/><circle cx="33" cy="34" r="1.800" fill="#e0a92a"/>',
+    33: '<circle cx="24" cy="12" r="6.500" fill="#ffd35c" stroke="#fff" stroke-width="2"/><circle cx="12" cy="30" r="6.500" fill="#ef6a5a" stroke="#fff" stroke-width="2"/><circle cx="36" cy="30" r="6.500" fill="#7fd0a0" stroke="#fff" stroke-width="2"/><path d="M12 19q2-5 5-7M36 19q-2-5-5-7M19 38q5 3 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    34: '<path d="M24 6v6M22 12h4l2 12 8 17h-7q-5-9-10 0h-7l8-17z" fill="#ffe9b8" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 24h10M16.500 31h15" stroke="#2b5fa5" stroke-width="2"/>',
     15: '<path d="M24 8L7 23h5v16h24V23h5z" fill="#fff4dc"/><path d="M18 39V29a6 6 0 0 1 12 0v10z" fill="#6d4024"/>'
   };
   const STAR = '<path d="M24 8l4.7 10.3 11.3 1.2-8.4 7.6 2.3 11.1L24 32.6l-9.9 5.6 2.3-11.1L8 19.5l11.3-1.2z" fill="#fff"/>';
@@ -869,7 +869,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }
   } catch (e) {
   }
-  if (S.lay !== 2) {
+  if (S.lay !== 2 && S.lay !== 3) {
     if (!REM) {
       const w = S.at[14];
       delete S.at[14];
@@ -888,7 +888,26 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }
     S.g9 = 1;
   }
-  /* shows that parents add themselves: kept on this device as channels 30 to 59 */
+  /* on 30 December 2026 channels 60 to 65 became 30 to 34, and shows that parents add moved to ids 100 to 129. Carry everything saved over to the new numbers */
+  if (S.lay !== 3) {
+    if (!REM) {
+      const m = { 60: 30, 61: 31, 62: 0, 63: 32, 64: 33, 65: 34 }, to = (k) => k in m ? m[k] : k >= 30 && k < 60 ? +k + 70 : +k;
+      ["at", "hide", "fav", "lw"].forEach((n) => {
+        const o = S[n] || {}, r = {};
+        Object.keys(o).forEach((k) => {
+          const t = to(k);
+          if (t) r[t] = o[k];
+        });
+        S[n] = r;
+      });
+      S.ch = to(S.ch) || 5;
+      (Array.isArray(S.own) ? S.own : []).forEach((o) => {
+        if (o && o.id >= 30 && o.id < 60) o.id += 70;
+      });
+    }
+    S.lay = 3;
+  }
+  /* shows that parents add themselves: kept on this device with ids 100 to 129, and shown as the numbers after the last built-in channel */
   const tidy = (o) => {
     if (!o || typeof o !== "object") return null;
     const n = String(o.n || "").replace(/\s+/g, " ").trim().slice(0, 60), ag = (v) => Math.max(2, Math.min(9, v | 0)), a = o.a || [3, 6], seen = {}, e = [];
@@ -905,7 +924,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     K.forEach((k) => {
       if (C[k].own) delete C[k];
     });
-    S.own = (Array.isArray(S.own) ? S.own : []).map(tidy).filter((o) => o && o.id >= 30 && o.id < 60 && !C[o.id] && (C[o.id] = o));
+    S.own = (Array.isArray(S.own) ? S.own : []).map(tidy).filter((o) => o && o.id >= 100 && o.id < 130 && !C[o.id] && (C[o.id] = o));
     K.length = 0;
     Object.keys(C).map(Number).sort((a, b) => a - b).forEach((k) => {
       K.push(k);
@@ -913,6 +932,11 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       S.at[k] = { i: C[k].e[a.i] ? a.i : 0, p: a.p > 0 && C[k].e[a.i] ? a.p : 0 };
     });
     if (!C[S.ch]) S.ch = C[5] ? 5 : K[0];
+  };
+  const no = (k) => {
+    if (!C[k] || !C[k].own) return k;
+    const b = K.filter((x) => !C[x].own);
+    return (b.length ? Math.max(...b) : 1) + 1 + K.filter((x) => C[x].own).indexOf(+k);
   };
   const ownSig = () => {
     let h = 0;
@@ -1089,12 +1113,12 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     }, 250);
     return o;
   };
-  const api = () => apiP || (apiP = new Promise((ok, no) => {
+  const api = () => apiP || (apiP = new Promise((ok, no2) => {
     if (window.YT && window.YT.Player) return ok();
     const bad2 = () => {
       clearTimeout(t);
       apiP = null;
-      no(new Error("blocked"));
+      no2(new Error("blocked"));
     }, t = setTimeout(bad2, 15e3);
     window.onYouTubeIframeAPIReady = () => {
       clearTimeout(t);
@@ -1279,7 +1303,7 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
     find: () => `<div class="osd"><h2>Looking for the TV</h2><p>Open the TV page on the TV. This connects by itself.</p>${PUB ? "<p>On the TV, first choose \u201CUse a phone as the remote\u201D.</p>" : ""}<button data-a="newcode">Type a different code</button></div>`,
     wait: () => `<div class="osd"><h2>Almost there</h2><p>Press OK once on the TV's own remote to start it.</p></div>`,
     roff: () => `<div class="osd"><h2>The TV is off</h2><button class="go" data-a="pow">Turn on</button></div>`,
-    now: () => `<div class="osd"><p>Channel ${S.ch}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
+    now: () => `<div class="osd"><p>Channel ${no(S.ch)}</p><h2>${esc(C[S.ch].n)}</h2><p>${esc(first(ep()[0]))}</p></div>`,
     lock: () => `<div class="osd"><h2>Child lock</h2><p>All the buttons disappear. If the child leaves the TV, the story stops and waits.</p><p class="warn">${DEV === "ios" ? `<b>To keep the child in the TV:</b> after locking, press the ${/iPhone|iPod/.test(navigator.userAgent) ? "iPhone\u2019s side" : "iPad\u2019s top"} button (or Home button) 3 times and tap Start.` : DEV === "android" ? "<b>To keep the child in the TV:</b> after locking, open the recent apps, tap the icon above this page and choose Pin." : "<b>On a computer,</b> a child can still close the full screen. On a tablet, its own lock can prevent that."}${PUB ? ` <a target="_blank" rel="noopener" href="how-to.html#lock">${DEV ? "First time? Set it up here" : "See how"}</a>` : ""}</p><div class="g"><button class="go" data-a="lockon">Lock now</button><button data-a="back">Not now</button></div></div>`,
     away: () => `<div class="osd"><h2>The story is waiting</h2><button class="go" data-a="cont">Back to the story</button></div>`,
     pause: () => `<div class="osd"><h2>Paused</h2><p>${esc(first(ep()[0]))}</p><button class="go" data-a="play">Play</button>${TV ? `${noFS() ? '<button data-a="fs">Full screen</button>' : ""}<button data-a="cc">Subtitles: ${S.cc ? "on" : "off"}</button><button data-a="gate">Grown-ups settings</button>` : ""}</div>`,
@@ -1427,9 +1451,9 @@ ${S.bt ? `<label class="sw"><input type="checkbox" data-r="calm"${S.calm ? " che
       if (!o) return;
       const at = S.own.findIndex((x) => x.id === o.id);
       if (at < 0) {
-        let k = 30;
+        let k = 100;
         while (C[k]) k++;
-        if (k > 59) return tell("Remove a show first: 30 is the most");
+        if (k > 129) return tell("Remove a show first: 30 is the most");
         o.id = k;
         o.c = ["#2b7a8a", "#8a4f7d", "#a0632b", "#4a6fa5", "#5f7a2f", "#b04a4a"][k % 6];
       } else {
